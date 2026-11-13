@@ -48,7 +48,9 @@ class CloudflareZoneSettingsFilterSetTest(TestCase):
     def setUpTestData(cls):
         cls.on = make_zone("on.example")
         cls.off = make_zone("off.example")
-        CloudflareZoneSettings.objects.create(zone=cls.on, ssl_mode="strict")
+        CloudflareZoneSettings.objects.create(
+            zone=cls.on, ssl_mode="strict", min_tls_version="1.2", tls_1_3="on", email_obfuscation=False
+        )
         CloudflareZoneSettings.objects.create(zone=cls.off, bot_fight_mode=False)
 
     def test_zone_id(self):
@@ -62,6 +64,15 @@ class CloudflareZoneSettingsFilterSetTest(TestCase):
     def test_ssl_mode(self):
         qs = CloudflareZoneSettingsFilterSet({"ssl_mode": ["strict"]}, self.queryset).qs
         self.assertEqual(list(qs.values_list("zone__name", flat=True)), ["on.example"])
+
+    def test_min_tls_version(self):
+        qs = CloudflareZoneSettingsFilterSet({"min_tls_version": ["1.2"]}, self.queryset).qs
+        self.assertEqual(list(qs.values_list("zone__name", flat=True)), ["on.example"])
+
+    def test_tls_1_3_and_email_obfuscation(self):
+        for params in ({"tls_1_3": "on"}, {"email_obfuscation": False}):
+            qs = CloudflareZoneSettingsFilterSet(params, self.queryset).qs
+            self.assertEqual(list(qs.values_list("zone__name", flat=True)), ["on.example"])
 
     def test_search(self):
         self.assertEqual(

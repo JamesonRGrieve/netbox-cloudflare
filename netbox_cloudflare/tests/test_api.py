@@ -198,6 +198,16 @@ class CloudflareZoneSettingsAPITest(*_CRUD):
             {"zone": make_zone("zs-new0.example").pk},
             {"zone": make_zone("zs-new1.example").pk, "bot_fight_mode": False, "ssl_mode": "strict"},
             {"zone": make_zone("zs-new2.example").pk, "bot_fight_mode": True, "ssl_mode": "full"},
+            {
+                "zone": make_zone("zs-new3.example").pk,
+                "min_tls_version": "1.2",
+                "tls_1_3": "on",
+                "cipher_suites": ["ECDHE-ECDSA-AES128-GCM-SHA256", "ECDHE-RSA-AES128-GCM-SHA256"],
+                "always_use_https": True,
+                "hsts_max_age": 31536000,
+                "hsts_nosniff": True,
+                "email_obfuscation": False,
+            },
         ]
 
 

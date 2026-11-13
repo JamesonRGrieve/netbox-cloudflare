@@ -6,6 +6,7 @@ from netbox_dns.models import Zone
 from netbox_pf.models import Alias
 
 from .choices import (
+    CloudflareMinTLSChoices,
     CloudflareLBSteeringChoices,
     CloudflareMonitorTypeChoices,
     CloudflareRecordTypeChoices,
@@ -106,10 +107,11 @@ class CloudflareZoneSettingsFilterSet(NetBoxModelFilterSet):
     )
 
     ssl_mode = django_filters.MultipleChoiceFilter(choices=CloudflareSSLModeChoices, null_value=None)
+    min_tls_version = django_filters.MultipleChoiceFilter(choices=CloudflareMinTLSChoices, null_value=None)
 
     class Meta:
         model = CloudflareZoneSettings
-        fields = ["id", "bot_fight_mode", "dnssec"]
+        fields = ["id", "bot_fight_mode", "dnssec", "tls_1_3", "always_use_https", "email_obfuscation"]
 
     def search(self, queryset, name, value):
         return queryset.filter(zone__name__icontains=value)

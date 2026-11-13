@@ -11,6 +11,8 @@ from utilities.forms.fields import (
 from utilities.forms.rendering import FieldSet
 
 from .choices import (
+    CloudflareMinTLSChoices,
+    CloudflareCipherChoices,
     CloudflareLBSteeringChoices,
     CloudflareMonitorTypeChoices,
     CloudflareRecordTypeChoices,
@@ -157,11 +159,35 @@ class CloudflareWAFRuleFilterForm(NetBoxModelFilterSetForm):
 class CloudflareZoneSettingsForm(NetBoxModelForm):
     zone = DynamicModelChoiceField(queryset=Zone.objects.all())
 
-    fieldsets = (FieldSet("zone", "bot_fight_mode", "ssl_mode", "dnssec", name="Zone Settings"),)
+    cipher_suites = forms.MultipleChoiceField(choices=CloudflareCipherChoices, required=False)
+
+    fieldsets = (
+        FieldSet("zone", "bot_fight_mode", "ssl_mode", "dnssec", name="Zone Settings"),
+        FieldSet("min_tls_version", "tls_1_3", "cipher_suites", "always_use_https", name="Edge TLS"),
+        FieldSet(
+            "hsts_max_age", "hsts_include_subdomains", "hsts_preload", "hsts_nosniff", "email_obfuscation",
+            name="Edge headers",
+        ),
+    )
 
     class Meta:
         model = CloudflareZoneSettings
-        fields = ["zone", "bot_fight_mode", "ssl_mode", "dnssec", "tags"]
+        fields = [
+            "zone",
+            "bot_fight_mode",
+            "ssl_mode",
+            "dnssec",
+            "min_tls_version",
+            "tls_1_3",
+            "cipher_suites",
+            "always_use_https",
+            "hsts_max_age",
+            "hsts_include_subdomains",
+            "hsts_preload",
+            "hsts_nosniff",
+            "email_obfuscation",
+            "tags",
+        ]
 
 
 class CloudflareZoneSettingsFilterForm(NetBoxModelFilterSetForm):
@@ -172,6 +198,8 @@ class CloudflareZoneSettingsFilterForm(NetBoxModelFilterSetForm):
     bot_fight_mode = forms.NullBooleanField(required=False)
     ssl_mode = forms.MultipleChoiceField(choices=CloudflareSSLModeChoices, required=False)
     dnssec = forms.NullBooleanField(required=False)
+    min_tls_version = forms.MultipleChoiceField(choices=CloudflareMinTLSChoices, required=False)
+    email_obfuscation = forms.NullBooleanField(required=False)
     tag = TagFilterField(CloudflareZoneSettings)
 
 

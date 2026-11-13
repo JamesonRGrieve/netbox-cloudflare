@@ -90,7 +90,11 @@ FKs `netbox_pf`'s `Alias` — the same named-list primitive the firewall uses �
   order)`.
 - **CloudflareZoneSettings**: OneToOne `netbox_dns.Zone` (CASCADE, `cloudflare_settings`),
   `bot_fight_mode` (default True), `ssl_mode` (null = keep live), `dnssec` (default False). One row of
-  zone-wide toggles per zone.
+  zone-wide toggles per zone. Edge TLS and header posture (migration 0013), every field empty = keep
+  live: `min_tls_version` (1.0–1.3), `tls_1_3` (on/off), `cipher_suites` (ArrayField of BoringSSL
+  names; empty list = keep live), `always_use_https`, `email_obfuscation` (nullable booleans),
+  `hsts_max_age` (null = HSTS unmanaged, 0 = off) with `hsts_include_subdomains`, `hsts_preload`,
+  `hsts_nosniff`.
 
 `zone` is PROTECT on records (a referenced zone can't be deleted out from under a record) and
 CASCADE on WAF rules (drop the zone, its rules go); `tunnel` CASCADEs ingress and SET_NULLs records;
@@ -118,7 +122,10 @@ old config-context reads:
   `cloudflare.tf`.
 - **Zone toggles** — `CloudflareZoneSettings.bot_fight_mode` feeds `cloudflare_bot_management`
   (`fight_mode`) per zone; `dnssec` feeds `cloudflare_zone_dnssec` (the zone's DS record is an output for
-  the registrar). Every active pipeline-owned zone carries a row; the module fails the plan
+  the registrar); `ssl_mode` and the edge fields feed `cloudflare_zone_settings_override` (`ssl`,
+  `min_tls_version`, `tls_1_3`, `ciphers`, `always_use_https`, `email_obfuscation`, and a
+  `security_header` block when `hsts_max_age` is set). On an account adopted DNS-only the module
+  manages only zones whose row sets an edge field, and only those fields. Every active pipeline-owned zone carries a row; the module fails the plan
   on a missing one rather than leave the zone's live setting unmanaged.
 
 ---

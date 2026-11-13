@@ -27,6 +27,60 @@ class CloudflareRecordTypeChoices(ChoiceSet):
     ]
 
 
+class CloudflareMinTLSChoices(ChoiceSet):
+    """Zone minimum TLS version at the edge (the provider's zone ``min_tls_version`` setting)."""
+
+    TLS_1_0 = "1.0"
+    TLS_1_1 = "1.1"
+    TLS_1_2 = "1.2"
+    TLS_1_3 = "1.3"
+    CHOICES = [
+        (TLS_1_0, "TLS 1.0", "red"),
+        (TLS_1_1, "TLS 1.1", "orange"),
+        (TLS_1_2, "TLS 1.2", "green"),
+        (TLS_1_3, "TLS 1.3", "blue"),
+    ]
+
+
+class CloudflareOnOffChoices(ChoiceSet):
+    """A Cloudflare zone setting that is \"on\" or \"off\" (e.g. ``tls_1_3``)."""
+
+    ON = "on"
+    OFF = "off"
+    CHOICES = [(ON, "On", "green"), (OFF, "Off", "red")]
+
+
+class CloudflareCipherChoices(ChoiceSet):
+    """Cipher suites Cloudflare's edge accepts in a zone's ``ciphers`` setting (BoringSSL names). The
+    first six are the AEAD suites (AES-GCM, ChaCha20-Poly1305); the rest are CBC or legacy."""
+
+    CHOICES = [
+        (c, c)
+        for c in (
+            "ECDHE-ECDSA-AES128-GCM-SHA256",
+            "ECDHE-ECDSA-CHACHA20-POLY1305",
+            "ECDHE-RSA-AES128-GCM-SHA256",
+            "ECDHE-RSA-CHACHA20-POLY1305",
+            "ECDHE-ECDSA-AES256-GCM-SHA384",
+            "ECDHE-RSA-AES256-GCM-SHA384",
+            "ECDHE-ECDSA-AES128-SHA256",
+            "ECDHE-RSA-AES128-SHA256",
+            "ECDHE-ECDSA-AES128-SHA",
+            "ECDHE-RSA-AES128-SHA",
+            "AES128-GCM-SHA256",
+            "AES128-SHA256",
+            "AES128-SHA",
+            "ECDHE-ECDSA-AES256-SHA384",
+            "ECDHE-RSA-AES256-SHA384",
+            "ECDHE-RSA-AES256-SHA",
+            "AES256-GCM-SHA384",
+            "AES256-SHA256",
+            "AES256-SHA",
+            "DES-CBC3-SHA",
+        )
+    ]
+
+
 class CloudflareSSLModeChoices(ChoiceSet):
     """Zone SSL/TLS encryption mode (edge -> origin), as the provider's zone `ssl` setting.
 

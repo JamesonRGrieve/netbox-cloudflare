@@ -23,15 +23,19 @@ router, power, or ISP), unlike any load balancer running *at* that origin:
 """
 
 from django.core.exceptions import ValidationError
+from django.contrib.postgres.fields import ArrayField
 from django.db import models
 from django.urls import reverse
 from netbox.models import NetBoxModel
 
 from .choices import (
+    CloudflareCipherChoices,
     CloudflareLBSessionAffinityChoices,
     CloudflareLBSteeringChoices,
+    CloudflareMinTLSChoices,
     CloudflareMonitorMethodChoices,
     CloudflareMonitorTypeChoices,
+    CloudflareOnOffChoices,
     CloudflareRecordTypeChoices,
     CloudflareSSLModeChoices,
     CloudflareWAFActionChoices,
@@ -361,6 +365,51 @@ class CloudflareZoneSettings(NetBoxModel):
     dnssec = models.BooleanField(
         default=False,
         help_text="Sign the zone with Cloudflare DNSSEC. The registrar must then publish the zone's DS record.",
+    )
+    # Edge TLS and response-header posture. Every field below is optional: empty leaves the zone's live
+    # value unmanaged, so adding a field never changes a zone until it is set.
+    min_tls_version = models.CharField(
+        max_length=3,
+        choices=CloudflareMinTLSChoices,
+        blank=True,
+        null=True,
+        help_text="Lowest TLS version the edge accepts. Empty: the zone keeps its live setting.",
+    )
+    tls_1_3 = models.CharField(
+        max_length=3,
+        choices=CloudflareOnOffChoices,
+        blank=True,
+        null=True,
+        help_text="TLS 1.3 at the edge. Empty: the zone keeps its live setting.",
+    )
+    cipher_suites = ArrayField(
+        models.CharField(max_length=40, choices=CloudflareCipherChoices),
+        blank=True,
+        default=list,
+        help_text="Cipher suites the edge offers for TLS 1.2 and below. Empty: the zone keeps its live set.",
+    )
+    always_use_https = models.BooleanField(
+        blank=True,
+        null=True,
+        help_text="Redirect every http:// request to https:// at the edge. Empty: the module's account default.",
+    )
+    hsts_max_age = models.PositiveIntegerField(
+        blank=True,
+        null=True,
+        help_text="Edge HSTS max-age in seconds (0 turns HSTS off). Empty: the zone's live HSTS setting is unmanaged.",
+    )
+    hsts_include_subdomains = models.BooleanField(
+        default=False, help_text="HSTS includeSubDomains (applies when HSTS max-age is set)."
+    )
+    hsts_preload = models.BooleanField(default=False, help_text="HSTS preload (applies when HSTS max-age is set).")
+    hsts_nosniff = models.BooleanField(
+        default=False,
+        help_text="X-Content-Type-Options: nosniff on every edge response (applies when HSTS max-age is set).",
+    )
+    email_obfuscation = models.BooleanField(
+        blank=True,
+        null=True,
+        help_text="Cloudflare Email Obfuscation (rewrites addresses via a /cdn-cgi/ script). Empty: unmanaged.",
     )
 
     class Meta:

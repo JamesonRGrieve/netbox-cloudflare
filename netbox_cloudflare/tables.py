@@ -134,11 +134,34 @@ class CloudflareZoneSettingsTable(NetBoxTable):
     bot_fight_mode = columns.BooleanColumn()
     ssl_mode = columns.ChoiceFieldColumn()
     dnssec = columns.BooleanColumn()
+    min_tls_version = columns.ChoiceFieldColumn()
+    tls_1_3 = columns.ChoiceFieldColumn()
+    always_use_https = columns.BooleanColumn()
+    email_obfuscation = columns.BooleanColumn()
     tags = columns.TagColumn(url_name="plugins:netbox_cloudflare:cloudflarezonesettings_list")
 
     class Meta(NetBoxTable.Meta):
         model = CloudflareZoneSettings
-        fields = ("pk", "id", "zone", "bot_fight_mode", "ssl_mode", "dnssec", "tags", "created", "last_updated")
+        fields = (
+            "pk",
+            "id",
+            "zone",
+            "bot_fight_mode",
+            "ssl_mode",
+            "dnssec",
+            "min_tls_version",
+            "tls_1_3",
+            "cipher_suites",
+            "always_use_https",
+            "hsts_max_age",
+            "hsts_include_subdomains",
+            "hsts_preload",
+            "hsts_nosniff",
+            "email_obfuscation",
+            "tags",
+            "created",
+            "last_updated",
+        )
         default_columns = ("pk", "zone", "bot_fight_mode", "ssl_mode", "dnssec")
 
 

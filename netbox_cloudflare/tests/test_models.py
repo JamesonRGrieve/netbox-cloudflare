@@ -70,6 +70,39 @@ class CloudflareZoneSettingsModelTest(TestCase):
         s.refresh_from_db()
         self.assertTrue(s.dnssec)
 
+    def test_edge_security_fields_default_unmanaged(self):
+        s = CloudflareZoneSettings.objects.create(zone=self.zone)
+        self.assertIsNone(s.min_tls_version)
+        self.assertIsNone(s.tls_1_3)
+        self.assertEqual(s.cipher_suites, [])
+        self.assertIsNone(s.always_use_https)
+        self.assertIsNone(s.hsts_max_age)
+        self.assertFalse(s.hsts_nosniff)
+        self.assertIsNone(s.email_obfuscation)
+
+    def test_edge_security_fields_round_trip_and_validate(self):
+        s = CloudflareZoneSettings.objects.create(zone=self.zone)
+        s.min_tls_version = "1.2"
+        s.tls_1_3 = "on"
+        s.cipher_suites = ["ECDHE-ECDSA-AES128-GCM-SHA256", "ECDHE-RSA-CHACHA20-POLY1305"]
+        s.always_use_https = True
+        s.hsts_max_age = 31536000
+        s.hsts_nosniff = True
+        s.email_obfuscation = False
+        s.full_clean()
+        s.save()
+        s.refresh_from_db()
+        self.assertEqual(s.min_tls_version, "1.2")
+        self.assertEqual(s.cipher_suites, ["ECDHE-ECDSA-AES128-GCM-SHA256", "ECDHE-RSA-CHACHA20-POLY1305"])
+        self.assertEqual(s.hsts_max_age, 31536000)
+        self.assertIs(s.email_obfuscation, False)
+        for field, bad in (("min_tls_version", "1.4"), ("tls_1_3", "zrt"), ("cipher_suites", ["RC4-MD5"])):
+            original = getattr(s, field)
+            setattr(s, field, bad)
+            with self.assertRaises(ValidationError):
+                s.full_clean()
+            setattr(s, field, original)
+
     def test_one_row_per_zone(self):
         CloudflareZoneSettings.objects.create(zone=self.zone)
         with self.assertRaises(IntegrityError), transaction.atomic():
