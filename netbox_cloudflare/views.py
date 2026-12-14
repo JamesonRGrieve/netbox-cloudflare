@@ -2,9 +2,10 @@
 from netbox.views import generic
 
 from . import filtersets, forms, models, tables
+from .detail import GenericDetailView
 
 
-class CloudflareTunnelView(generic.ObjectView):
+class CloudflareTunnelView(GenericDetailView):
     queryset = models.CloudflareTunnel.objects.all()
 
 
@@ -29,7 +30,7 @@ class CloudflareTunnelBulkDeleteView(generic.BulkDeleteView):
     table = tables.CloudflareTunnelTable
 
 
-class CloudflareIngressView(generic.ObjectView):
+class CloudflareIngressView(GenericDetailView):
     queryset = models.CloudflareIngress.objects.all()
 
 
@@ -54,7 +55,7 @@ class CloudflareIngressBulkDeleteView(generic.BulkDeleteView):
     table = tables.CloudflareIngressTable
 
 
-class CloudflareRecordView(generic.ObjectView):
+class CloudflareRecordView(GenericDetailView):
     queryset = models.CloudflareRecord.objects.all()
 
 
@@ -79,7 +80,7 @@ class CloudflareRecordBulkDeleteView(generic.BulkDeleteView):
     table = tables.CloudflareRecordTable
 
 
-class CloudflareWAFRuleView(generic.ObjectView):
+class CloudflareWAFRuleView(GenericDetailView):
     queryset = models.CloudflareWAFRule.objects.all()
 
 
@@ -104,7 +105,7 @@ class CloudflareWAFRuleBulkDeleteView(generic.BulkDeleteView):
     table = tables.CloudflareWAFRuleTable
 
 
-class CloudflareZoneSettingsView(generic.ObjectView):
+class CloudflareZoneSettingsView(GenericDetailView):
     queryset = models.CloudflareZoneSettings.objects.all()
 
 
@@ -129,7 +130,7 @@ class CloudflareZoneSettingsBulkDeleteView(generic.BulkDeleteView):
     table = tables.CloudflareZoneSettingsTable
 
 
-class CloudflareMonitorView(generic.ObjectView):
+class CloudflareMonitorView(GenericDetailView):
     queryset = models.CloudflareMonitor.objects.all()
 
 
@@ -154,7 +155,7 @@ class CloudflareMonitorBulkDeleteView(generic.BulkDeleteView):
     table = tables.CloudflareMonitorTable
 
 
-class CloudflareLBPoolView(generic.ObjectView):
+class CloudflareLBPoolView(GenericDetailView):
     queryset = models.CloudflareLBPool.objects.all()
 
 
@@ -179,7 +180,7 @@ class CloudflareLBPoolBulkDeleteView(generic.BulkDeleteView):
     table = tables.CloudflareLBPoolTable
 
 
-class CloudflareLBOriginView(generic.ObjectView):
+class CloudflareLBOriginView(GenericDetailView):
     queryset = models.CloudflareLBOrigin.objects.all()
 
 
@@ -204,7 +205,7 @@ class CloudflareLBOriginBulkDeleteView(generic.BulkDeleteView):
     table = tables.CloudflareLBOriginTable
 
 
-class CloudflareLoadBalancerView(generic.ObjectView):
+class CloudflareLoadBalancerView(GenericDetailView):
     queryset = models.CloudflareLoadBalancer.objects.all()
 
 
@@ -229,7 +230,7 @@ class CloudflareLoadBalancerBulkDeleteView(generic.BulkDeleteView):
     table = tables.CloudflareLoadBalancerTable
 
 
-class CloudflareLBDefaultPoolView(generic.ObjectView):
+class CloudflareLBDefaultPoolView(GenericDetailView):
     queryset = models.CloudflareLBDefaultPool.objects.all()
 
 
