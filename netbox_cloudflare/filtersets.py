@@ -36,11 +36,7 @@ class CloudflareTunnelFilterSet(NetBoxModelFilterSet):
         fields = ["id", "name", "account", "tunnel_id"]
 
     def search(self, queryset, name, value):
-        return queryset.filter(
-            Q(name__icontains=value)
-            | Q(account__icontains=value)
-            | Q(tunnel_id__icontains=value)
-        )
+        return queryset.filter(Q(name__icontains=value) | Q(account__icontains=value) | Q(tunnel_id__icontains=value))
 
 
 class CloudflareIngressFilterSet(NetBoxModelFilterSet):
@@ -53,9 +49,7 @@ class CloudflareIngressFilterSet(NetBoxModelFilterSet):
         fields = ["id", "hostname", "path", "service", "order"]
 
     def search(self, queryset, name, value):
-        return queryset.filter(
-            Q(hostname__icontains=value) | Q(service__icontains=value)
-        )
+        return queryset.filter(Q(hostname__icontains=value) | Q(service__icontains=value))
 
 
 class CloudflareRecordFilterSet(NetBoxModelFilterSet):
@@ -72,11 +66,7 @@ class CloudflareRecordFilterSet(NetBoxModelFilterSet):
         fields = ["id", "name", "content", "priority", "proxied", "ttl", "ddns_enabled", "ddns_source", "unmanaged"]
 
     def search(self, queryset, name, value):
-        return queryset.filter(
-            Q(name__icontains=value)
-            | Q(content__icontains=value)
-            | Q(zone__name__icontains=value)
-        )
+        return queryset.filter(Q(name__icontains=value) | Q(content__icontains=value) | Q(zone__name__icontains=value))
 
 
 class CloudflareWAFRuleFilterSet(NetBoxModelFilterSet):
@@ -95,9 +85,7 @@ class CloudflareWAFRuleFilterSet(NetBoxModelFilterSet):
 
     def search(self, queryset, name, value):
         return queryset.filter(
-            Q(description__icontains=value)
-            | Q(expression__icontains=value)
-            | Q(zones__name__icontains=value)
+            Q(description__icontains=value) | Q(expression__icontains=value) | Q(zones__name__icontains=value)
         ).distinct()
 
 
@@ -126,9 +114,7 @@ class CloudflareMonitorFilterSet(NetBoxModelFilterSet):
 
     def search(self, queryset, name, value):
         return queryset.filter(
-            Q(name__icontains=value)
-            | Q(probe_zone__icontains=value)
-            | Q(description__icontains=value)
+            Q(name__icontains=value) | Q(probe_zone__icontains=value) | Q(description__icontains=value)
         )
 
 
@@ -142,9 +128,7 @@ class CloudflareLBPoolFilterSet(NetBoxModelFilterSet):
         fields = ["id", "name", "account", "enabled", "minimum_origins"]
 
     def search(self, queryset, name, value):
-        return queryset.filter(
-            Q(name__icontains=value) | Q(description__icontains=value)
-        )
+        return queryset.filter(Q(name__icontains=value) | Q(description__icontains=value))
 
 
 class CloudflareLBOriginFilterSet(NetBoxModelFilterSet):
@@ -157,11 +141,7 @@ class CloudflareLBOriginFilterSet(NetBoxModelFilterSet):
         fields = ["id", "name", "address", "enabled"]
 
     def search(self, queryset, name, value):
-        return queryset.filter(
-            Q(name__icontains=value)
-            | Q(address__icontains=value)
-            | Q(pool__name__icontains=value)
-        )
+        return queryset.filter(Q(name__icontains=value) | Q(address__icontains=value) | Q(pool__name__icontains=value))
 
 
 class CloudflareLoadBalancerFilterSet(NetBoxModelFilterSet):
@@ -188,9 +168,7 @@ class CloudflareLoadBalancerFilterSet(NetBoxModelFilterSet):
 
     def search(self, queryset, name, value):
         return queryset.filter(
-            Q(name__icontains=value)
-            | Q(zone__name__icontains=value)
-            | Q(description__icontains=value)
+            Q(name__icontains=value) | Q(zone__name__icontains=value) | Q(description__icontains=value)
         )
 
 
@@ -209,6 +187,4 @@ class CloudflareLBDefaultPoolFilterSet(NetBoxModelFilterSet):
         fields = ["id", "order"]
 
     def search(self, queryset, name, value):
-        return queryset.filter(
-            Q(load_balancer__name__icontains=value) | Q(pool__name__icontains=value)
-        )
+        return queryset.filter(Q(load_balancer__name__icontains=value) | Q(pool__name__icontains=value))

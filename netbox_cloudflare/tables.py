@@ -173,10 +173,28 @@ class CloudflareMonitorTable(NetBoxTable):
     class Meta(NetBoxTable.Meta):
         model = CloudflareMonitor
         fields = (
-            "pk", "id", "name", "account", "type", "method", "path", "port",
-            "expected_codes", "expected_body", "probe_zone", "interval", "timeout",
-            "retries", "consecutive_up", "consecutive_down", "follow_redirects",
-            "allow_insecure", "description", "tags", "created", "last_updated",
+            "pk",
+            "id",
+            "name",
+            "account",
+            "type",
+            "method",
+            "path",
+            "port",
+            "expected_codes",
+            "expected_body",
+            "probe_zone",
+            "interval",
+            "timeout",
+            "retries",
+            "consecutive_up",
+            "consecutive_down",
+            "follow_redirects",
+            "allow_insecure",
+            "description",
+            "tags",
+            "created",
+            "last_updated",
         )
         default_columns = ("name", "type", "path", "expected_codes", "interval", "retries")
 
@@ -190,8 +208,18 @@ class CloudflareLBPoolTable(NetBoxTable):
     class Meta(NetBoxTable.Meta):
         model = CloudflareLBPool
         fields = (
-            "pk", "id", "name", "account", "monitor", "enabled", "minimum_origins",
-            "notification_email", "description", "tags", "created", "last_updated",
+            "pk",
+            "id",
+            "name",
+            "account",
+            "monitor",
+            "enabled",
+            "minimum_origins",
+            "notification_email",
+            "description",
+            "tags",
+            "created",
+            "last_updated",
         )
         default_columns = ("name", "monitor", "enabled", "minimum_origins", "description")
 
@@ -205,8 +233,16 @@ class CloudflareLBOriginTable(NetBoxTable):
     class Meta(NetBoxTable.Meta):
         model = CloudflareLBOrigin
         fields = (
-            "pk", "id", "pool", "name", "address", "enabled", "weight", "tags",
-            "created", "last_updated",
+            "pk",
+            "id",
+            "pool",
+            "name",
+            "address",
+            "enabled",
+            "weight",
+            "tags",
+            "created",
+            "last_updated",
         )
         default_columns = ("pool", "name", "address", "enabled", "weight")
 
@@ -223,9 +259,20 @@ class CloudflareLoadBalancerTable(NetBoxTable):
     class Meta(NetBoxTable.Meta):
         model = CloudflareLoadBalancer
         fields = (
-            "pk", "id", "zone", "name", "fallback_pool", "steering_policy",
-            "session_affinity", "proxied", "enabled", "ttl", "description", "tags",
-            "created", "last_updated",
+            "pk",
+            "id",
+            "zone",
+            "name",
+            "fallback_pool",
+            "steering_policy",
+            "session_affinity",
+            "proxied",
+            "enabled",
+            "ttl",
+            "description",
+            "tags",
+            "created",
+            "last_updated",
         )
         default_columns = ("name", "zone", "steering_policy", "fallback_pool", "proxied", "enabled")
 

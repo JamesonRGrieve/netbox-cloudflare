@@ -51,6 +51,4 @@ def make_monitor(name="wp-https", **kwargs):
 def make_pool(name="omg-origin", monitor=None, **kwargs):
     from ..models import CloudflareLBPool
 
-    return CloudflareLBPool.objects.create(
-        name=name, account="omg", monitor=monitor, **kwargs
-    )
+    return CloudflareLBPool.objects.create(name=name, account="omg", monitor=monitor, **kwargs)

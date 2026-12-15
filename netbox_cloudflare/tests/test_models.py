@@ -140,22 +140,16 @@ class CloudflareIngressModelTest(TestCase):
         self.assertIn("/plugins/cloudflare/ingress-rules/", i.get_absolute_url())
 
     def test_catchall_blank_hostname(self):
-        i = CloudflareIngress.objects.create(
-            tunnel=self.tunnel, service="http_status:404", order=999
-        )
+        i = CloudflareIngress.objects.create(tunnel=self.tunnel, service="http_status:404", order=999)
         self.assertIn("catch-all", str(i))
 
     def test_unique_tunnel_order(self):
         CloudflareIngress.objects.create(tunnel=self.tunnel, service="http://10.0.0.1:80", order=1)
         with self.assertRaises(IntegrityError), transaction.atomic():
-            CloudflareIngress.objects.create(
-                tunnel=self.tunnel, service="http://10.0.0.2:80", order=1
-            )
+            CloudflareIngress.objects.create(tunnel=self.tunnel, service="http://10.0.0.2:80", order=1)
 
     def test_cascade_from_tunnel(self):
-        i = CloudflareIngress.objects.create(
-            tunnel=self.tunnel, service="http://10.0.0.1:80", order=2
-        )
+        i = CloudflareIngress.objects.create(tunnel=self.tunnel, service="http://10.0.0.1:80", order=2)
         pk = i.pk
         self.tunnel.delete()
         self.assertFalse(CloudflareIngress.objects.filter(pk=pk).exists())
@@ -182,7 +176,11 @@ class CloudflareRecordModelTest(TestCase):
 
     def test_caa_record_validates(self):
         r = CloudflareRecord(
-            zone=self.zone, name="@", type=CloudflareRecordTypeChoices.CAA, content='0 issue "letsencrypt.org"', proxied=False
+            zone=self.zone,
+            name="@",
+            type=CloudflareRecordTypeChoices.CAA,
+            content='0 issue "letsencrypt.org"',
+            proxied=False,
         )
         r.full_clean()
         r.save()
@@ -204,15 +202,11 @@ class CloudflareRecordModelTest(TestCase):
             too_long.full_clean()
 
     def test_clean_static_content_ok(self):
-        r = CloudflareRecord(
-            zone=self.zone, name="a", type=CloudflareRecordTypeChoices.A, content="203.0.113.1"
-        )
+        r = CloudflareRecord(zone=self.zone, name="a", type=CloudflareRecordTypeChoices.A, content="203.0.113.1")
         r.clean()  # no exception
 
     def test_clean_tunnel_ok(self):
-        r = CloudflareRecord(
-            zone=self.zone, name="b", type=CloudflareRecordTypeChoices.CNAME, tunnel=self.tunnel
-        )
+        r = CloudflareRecord(zone=self.zone, name="b", type=CloudflareRecordTypeChoices.CNAME, tunnel=self.tunnel)
         r.clean()
 
     def test_priority_unset_by_default_and_mx_only(self):
@@ -258,7 +252,9 @@ class CloudflareRecordModelTest(TestCase):
         # An unmanaged record documents an externally-owned value (Stalwart automatic DNS);
         # the tofu apply skips it, so the one-driver rule does not apply and no driver is fine.
         r = CloudflareRecord(
-            zone=self.zone, name="_acme-challenge", type=CloudflareRecordTypeChoices.TXT,
+            zone=self.zone,
+            name="_acme-challenge",
+            type=CloudflareRecordTypeChoices.TXT,
             unmanaged=True,
         )
         r.clean()  # no exception
@@ -267,16 +263,17 @@ class CloudflareRecordModelTest(TestCase):
     def test_clean_unmanaged_still_requires_ddns_source(self):
         # Unmanaged waives the driver rule but not the ddns_source coupling.
         r = CloudflareRecord(
-            zone=self.zone, name="dyn", type=CloudflareRecordTypeChoices.A,
-            unmanaged=True, ddns_enabled=True,
+            zone=self.zone,
+            name="dyn",
+            type=CloudflareRecordTypeChoices.A,
+            unmanaged=True,
+            ddns_enabled=True,
         )
         with self.assertRaises(ValidationError):
             r.clean()
 
     def test_clean_ddns_requires_source(self):
-        r = CloudflareRecord(
-            zone=self.zone, name="f", type=CloudflareRecordTypeChoices.A, ddns_enabled=True
-        )
+        r = CloudflareRecord(zone=self.zone, name="f", type=CloudflareRecordTypeChoices.A, ddns_enabled=True)
         with self.assertRaises(ValidationError):
             r.clean()
 
@@ -306,7 +303,7 @@ class CloudflareWAFRuleModelTest(TestCase):
         rule = make_waf_rule(
             [self.zone],
             phase=CloudflareWAFPhaseChoices.CUSTOM,
-            expression='(ip.src in $exempt)',
+            expression="(ip.src in $exempt)",
             action=CloudflareWAFActionChoices.BLOCK,
             order=1,
             description="exempt-block",
@@ -320,23 +317,17 @@ class CloudflareWAFRuleModelTest(TestCase):
 
     def test_one_rule_shared_across_zones(self):
         other = make_zone("waf-other.example")
-        rule = make_waf_rule(
-            [self.zone, other], expression="s", action=CloudflareWAFActionChoices.LOG, order=2
-        )
+        rule = make_waf_rule([self.zone, other], expression="s", action=CloudflareWAFActionChoices.LOG, order=2)
         self.assertEqual(rule.zones.count(), 2)
         self.assertIn(rule, other.waf_rules.all())
 
     def test_unique_rule_zone_assignment(self):
-        rule = make_waf_rule(
-            [self.zone], expression="x", action=CloudflareWAFActionChoices.LOG, order=5
-        )
+        rule = make_waf_rule([self.zone], expression="x", action=CloudflareWAFActionChoices.LOG, order=5)
         with self.assertRaises(IntegrityError), transaction.atomic():
             CloudflareWAFRuleZone.objects.create(rule=rule, zone=self.zone)
 
     def test_effective_enabled_inherits_then_overrides(self):
-        rule = make_waf_rule(
-            [self.zone], expression="e", action=CloudflareWAFActionChoices.BLOCK, order=6
-        )
+        rule = make_waf_rule([self.zone], expression="e", action=CloudflareWAFActionChoices.BLOCK, order=6)
         assignment = rule.zone_assignments.get()
         self.assertIsNone(assignment.enabled)
         self.assertTrue(assignment.effective_enabled)
@@ -351,9 +342,7 @@ class CloudflareWAFRuleModelTest(TestCase):
 
     def test_set_zone_assignments_reconciles(self):
         z2, z3 = make_zone("waf-set2.example"), make_zone("waf-set3.example")
-        rule = make_waf_rule(
-            [self.zone, z2], expression="set", action=CloudflareWAFActionChoices.LOG, order=8
-        )
+        rule = make_waf_rule([self.zone, z2], expression="set", action=CloudflareWAFActionChoices.LOG, order=8)
         kept_pk = rule.zone_assignments.get(zone=z2).pk
         rule.set_zone_assignments({z2: False, z3: None})
         self.assertEqual(
@@ -367,17 +356,13 @@ class CloudflareWAFRuleModelTest(TestCase):
 
     def test_zone_delete_cascades_assignment_not_rule(self):
         zone = make_zone("cascade.example")
-        rule = make_waf_rule(
-            [zone], expression="z", action=CloudflareWAFActionChoices.BLOCK, order=1
-        )
+        rule = make_waf_rule([zone], expression="z", action=CloudflareWAFActionChoices.BLOCK, order=1)
         zone.delete()
         self.assertTrue(CloudflareWAFRule.objects.filter(pk=rule.pk).exists())
         self.assertFalse(CloudflareWAFRuleZone.objects.filter(rule=rule).exists())
 
     def test_rule_delete_cascades_assignments(self):
-        rule = make_waf_rule(
-            [self.zone], expression="d", action=CloudflareWAFActionChoices.BLOCK, order=7
-        )
+        rule = make_waf_rule([self.zone], expression="d", action=CloudflareWAFActionChoices.BLOCK, order=7)
         pk = rule.pk
         rule.delete()
         self.assertFalse(CloudflareWAFRuleZone.objects.filter(rule_id=pk).exists())
@@ -422,8 +407,13 @@ class CloudflareMonitorModelTest(TestCase):
 
     def test_timeout_must_be_under_interval(self):
         m = CloudflareMonitor(
-            name="m2", account="omg", type="https", path="/", expected_codes="200",
-            interval=5, timeout=5,
+            name="m2",
+            account="omg",
+            type="https",
+            path="/",
+            expected_codes="200",
+            interval=5,
+            timeout=5,
         )
         with self.assertRaises(ValidationError):
             m.clean()
@@ -450,9 +440,7 @@ class CloudflareLBPoolModelTest(TestCase):
 
     def test_origins_cascade_from_pool(self):
         pool = make_pool("p-cascade")
-        origin = CloudflareLBOrigin.objects.create(
-            pool=pool, name="omg-wan", address="203.0.113.100"
-        )
+        origin = CloudflareLBOrigin.objects.create(pool=pool, name="omg-wan", address="203.0.113.100")
         pk = origin.pk
         self.assertIn("203.0.113.100", str(origin))
         pool.delete()
@@ -465,12 +453,8 @@ class CloudflareLBPoolModelTest(TestCase):
             CloudflareLBOrigin.objects.create(pool=pool, name="wan", address="203.0.113.2")
 
     def test_same_origin_name_in_another_pool_allowed(self):
-        CloudflareLBOrigin.objects.create(
-            pool=make_pool("p-a"), name="wan", address="203.0.113.1"
-        )
-        o = CloudflareLBOrigin.objects.create(
-            pool=make_pool("p-b"), name="wan", address="198.18.0.1"
-        )
+        CloudflareLBOrigin.objects.create(pool=make_pool("p-a"), name="wan", address="203.0.113.1")
+        o = CloudflareLBOrigin.objects.create(pool=make_pool("p-b"), name="wan", address="198.18.0.1")
         self.assertEqual(o.name, "wan")
 
 
@@ -483,9 +467,7 @@ class CloudflareLoadBalancerModelTest(TestCase):
         cls.house = make_pool("house-origin-lb", monitor=cls.monitor)
 
     def _lb(self, **kwargs):
-        return CloudflareLoadBalancer.objects.create(
-            zone=self.zone, name="tolleytire.com", **kwargs
-        )
+        return CloudflareLoadBalancer.objects.create(zone=self.zone, name="tolleytire.com", **kwargs)
 
     def test_defaults_to_ordered_failover(self):
         lb = self._lb()

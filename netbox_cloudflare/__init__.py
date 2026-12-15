@@ -35,9 +35,7 @@ __version__ = "0.0.5"
 class NetBoxCloudflareConfig(PluginConfig):
     name = "netbox_cloudflare"
     verbose_name = "NetBox Cloudflare"
-    description = (
-        "Native SoT for Cloudflare intent: DNS (incl. DDNS), cloudflared tunnels/ingress, WAF rules"
-    )
+    description = "Native SoT for Cloudflare intent: DNS (incl. DDNS), cloudflared tunnels/ingress, WAF rules"
     version = __version__
     author = "Jameson"
     base_url = "cloudflare"

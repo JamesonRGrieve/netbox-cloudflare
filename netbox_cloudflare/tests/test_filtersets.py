@@ -75,9 +75,7 @@ class CloudflareZoneSettingsFilterSetTest(TestCase):
             self.assertEqual(list(qs.values_list("zone__name", flat=True)), ["on.example"])
 
     def test_search(self):
-        self.assertEqual(
-            CloudflareZoneSettingsFilterSet({"q": "on.ex"}, self.queryset).qs.count(), 1
-        )
+        self.assertEqual(CloudflareZoneSettingsFilterSet({"q": "on.ex"}, self.queryset).qs.count(), 1)
 
 
 class CloudflareTunnelFilterSetTest(TestCase):
@@ -89,9 +87,7 @@ class CloudflareTunnelFilterSetTest(TestCase):
         CloudflareTunnel.objects.create(name="omg", account="acct-2", tunnel_id="u2")
 
     def test_account(self):
-        self.assertEqual(
-            CloudflareTunnelFilterSet({"account": ["acct-1"]}, self.queryset).qs.count(), 1
-        )
+        self.assertEqual(CloudflareTunnelFilterSet({"account": ["acct-1"]}, self.queryset).qs.count(), 1)
 
     def test_search(self):
         self.assertEqual(CloudflareTunnelFilterSet({"q": "omg"}, self.queryset).qs.count(), 1)
@@ -109,9 +105,7 @@ class CloudflareIngressFilterSetTest(TestCase):
         CloudflareIngress.objects.create(tunnel=cls.t2, hostname="c.example", service="http://10.0.0.3:80", order=1)
 
     def test_tunnel_id(self):
-        self.assertEqual(
-            CloudflareIngressFilterSet({"tunnel_id": [self.t1.pk]}, self.queryset).qs.count(), 2
-        )
+        self.assertEqual(CloudflareIngressFilterSet({"tunnel_id": [self.t1.pk]}, self.queryset).qs.count(), 2)
 
     def test_search(self):
         self.assertEqual(CloudflareIngressFilterSet({"q": "b.example"}, self.queryset).qs.count(), 1)
@@ -125,37 +119,33 @@ class CloudflareRecordFilterSetTest(TestCase):
         cls.z1 = make_zone("z1.example")
         cls.z2 = make_zone("z2.example")
         cls.tunnel = CloudflareTunnel.objects.create(name="t", account="a", tunnel_id="u")
-        CloudflareRecord.objects.create(zone=cls.z1, name="www", type=CloudflareRecordTypeChoices.A, content="203.0.113.1")
+        CloudflareRecord.objects.create(
+            zone=cls.z1, name="www", type=CloudflareRecordTypeChoices.A, content="203.0.113.1"
+        )
         CloudflareRecord.objects.create(
             zone=cls.z1, name="mail", type=CloudflareRecordTypeChoices.MX, content="mx.z1.example", priority=10
         )
         CloudflareRecord.objects.create(
             zone=cls.z2, name="dyn", type=CloudflareRecordTypeChoices.A, ddns_enabled=True, ddns_source="wan0"
         )
-        CloudflareRecord.objects.create(zone=cls.z2, name="tun", type=CloudflareRecordTypeChoices.CNAME, tunnel=cls.tunnel)
+        CloudflareRecord.objects.create(
+            zone=cls.z2, name="tun", type=CloudflareRecordTypeChoices.CNAME, tunnel=cls.tunnel
+        )
 
     def test_zone_id(self):
-        self.assertEqual(
-            CloudflareRecordFilterSet({"zone_id": [self.z1.pk]}, self.queryset).qs.count(), 2
-        )
+        self.assertEqual(CloudflareRecordFilterSet({"zone_id": [self.z1.pk]}, self.queryset).qs.count(), 2)
 
     def test_type(self):
         self.assertEqual(
-            CloudflareRecordFilterSet(
-                {"type": [CloudflareRecordTypeChoices.A]}, self.queryset
-            ).qs.count(),
+            CloudflareRecordFilterSet({"type": [CloudflareRecordTypeChoices.A]}, self.queryset).qs.count(),
             2,
         )
 
     def test_tunnel_id(self):
-        self.assertEqual(
-            CloudflareRecordFilterSet({"tunnel_id": [self.tunnel.pk]}, self.queryset).qs.count(), 1
-        )
+        self.assertEqual(CloudflareRecordFilterSet({"tunnel_id": [self.tunnel.pk]}, self.queryset).qs.count(), 1)
 
     def test_ddns_enabled(self):
-        self.assertEqual(
-            CloudflareRecordFilterSet({"ddns_enabled": True}, self.queryset).qs.count(), 1
-        )
+        self.assertEqual(CloudflareRecordFilterSet({"ddns_enabled": True}, self.queryset).qs.count(), 1)
 
     def test_priority(self):
         self.assertEqual(CloudflareRecordFilterSet({"priority": [10]}, self.queryset).qs.count(), 1)
@@ -170,61 +160,63 @@ class CloudflareWAFRuleFilterSetTest(TestCase):
         cls.z2 = make_zone("w2.example")
         cls.alias = make_alias("exempt", "198.51.100.0/24")
         make_waf_rule(
-            [cls.z1], phase=CloudflareWAFPhaseChoices.CUSTOM, expression="a",
-            action=CloudflareWAFActionChoices.BLOCK, order=1, ip_alias=cls.alias,
+            [cls.z1],
+            phase=CloudflareWAFPhaseChoices.CUSTOM,
+            expression="a",
+            action=CloudflareWAFActionChoices.BLOCK,
+            order=1,
+            ip_alias=cls.alias,
         )
         make_waf_rule(
-            [cls.z1], phase=CloudflareWAFPhaseChoices.RATELIMIT, expression="b",
-            action=CloudflareWAFActionChoices.LOG, order=2,
+            [cls.z1],
+            phase=CloudflareWAFPhaseChoices.RATELIMIT,
+            expression="b",
+            action=CloudflareWAFActionChoices.LOG,
+            order=2,
         )
         make_waf_rule(
-            [cls.z2], phase=CloudflareWAFPhaseChoices.CUSTOM, expression="c",
-            action=CloudflareWAFActionChoices.BLOCK, order=1,
+            [cls.z2],
+            phase=CloudflareWAFPhaseChoices.CUSTOM,
+            expression="c",
+            action=CloudflareWAFActionChoices.BLOCK,
+            order=1,
         )
         make_waf_rule(
-            [cls.z1, cls.z2], phase=CloudflareWAFPhaseChoices.CUSTOM, expression="shared",
-            action=CloudflareWAFActionChoices.LOG, order=3, description="shared-rule",
+            [cls.z1, cls.z2],
+            phase=CloudflareWAFPhaseChoices.CUSTOM,
+            expression="shared",
+            action=CloudflareWAFActionChoices.LOG,
+            order=3,
+            description="shared-rule",
         )
 
     def test_zone_id(self):
-        self.assertEqual(
-            CloudflareWAFRuleFilterSet({"zone_id": [self.z1.pk]}, self.queryset).qs.count(), 3
-        )
+        self.assertEqual(CloudflareWAFRuleFilterSet({"zone_id": [self.z1.pk]}, self.queryset).qs.count(), 3)
 
     def test_zone_id_multi_is_distinct(self):
         # The shared rule is assigned to both zones; filtering on both must not duplicate it.
         self.assertEqual(
-            CloudflareWAFRuleFilterSet(
-                {"zone_id": [self.z1.pk, self.z2.pk]}, self.queryset
-            ).qs.count(),
+            CloudflareWAFRuleFilterSet({"zone_id": [self.z1.pk, self.z2.pk]}, self.queryset).qs.count(),
             4,
         )
 
     def test_search_by_zone_name(self):
-        self.assertEqual(
-            CloudflareWAFRuleFilterSet({"q": "w2.example"}, self.queryset).qs.count(), 2
-        )
+        self.assertEqual(CloudflareWAFRuleFilterSet({"q": "w2.example"}, self.queryset).qs.count(), 2)
 
     def test_phase(self):
         self.assertEqual(
-            CloudflareWAFRuleFilterSet(
-                {"phase": [CloudflareWAFPhaseChoices.RATELIMIT]}, self.queryset
-            ).qs.count(),
+            CloudflareWAFRuleFilterSet({"phase": [CloudflareWAFPhaseChoices.RATELIMIT]}, self.queryset).qs.count(),
             1,
         )
 
     def test_action(self):
         self.assertEqual(
-            CloudflareWAFRuleFilterSet(
-                {"action": [CloudflareWAFActionChoices.BLOCK]}, self.queryset
-            ).qs.count(),
+            CloudflareWAFRuleFilterSet({"action": [CloudflareWAFActionChoices.BLOCK]}, self.queryset).qs.count(),
             2,
         )
 
     def test_ip_alias_id(self):
-        self.assertEqual(
-            CloudflareWAFRuleFilterSet({"ip_alias_id": [self.alias.pk]}, self.queryset).qs.count(), 1
-        )
+        self.assertEqual(CloudflareWAFRuleFilterSet({"ip_alias_id": [self.alias.pk]}, self.queryset).qs.count(), 1)
 
 
 class CloudflareLoadBalancingFilterSetTest(TestCase):
@@ -251,33 +243,25 @@ class CloudflareLoadBalancingFilterSetTest(TestCase):
 
     def test_monitor_type(self):
         self.assertEqual(
-            CloudflareMonitorFilterSet(
-                {"type": ["tcp"]}, CloudflareMonitor.objects.all()
-            ).qs.count(),
+            CloudflareMonitorFilterSet({"type": ["tcp"]}, CloudflareMonitor.objects.all()).qs.count(),
             1,
         )
 
     def test_pool_by_monitor(self):
         self.assertEqual(
-            CloudflareLBPoolFilterSet(
-                {"monitor_id": [self.https.pk]}, CloudflareLBPool.objects.all()
-            ).qs.count(),
+            CloudflareLBPoolFilterSet({"monitor_id": [self.https.pk]}, CloudflareLBPool.objects.all()).qs.count(),
             2,
         )
 
     def test_pool_enabled(self):
         self.assertEqual(
-            CloudflareLBPoolFilterSet(
-                {"enabled": False}, CloudflareLBPool.objects.all()
-            ).qs.count(),
+            CloudflareLBPoolFilterSet({"enabled": False}, CloudflareLBPool.objects.all()).qs.count(),
             1,
         )
 
     def test_origin_by_pool(self):
         self.assertEqual(
-            CloudflareLBOriginFilterSet(
-                {"pool_id": [self.omg.pk]}, CloudflareLBOrigin.objects.all()
-            ).qs.count(),
+            CloudflareLBOriginFilterSet({"pool_id": [self.omg.pk]}, CloudflareLBOrigin.objects.all()).qs.count(),
             1,
         )
 
@@ -322,8 +306,6 @@ class CloudflareLoadBalancingFilterSetTest(TestCase):
 
     def test_search_lb_by_zone_name(self):
         self.assertEqual(
-            CloudflareLoadBalancerFilterSet(
-                {"q": "parkerplumbing"}, CloudflareLoadBalancer.objects.all()
-            ).qs.count(),
+            CloudflareLoadBalancerFilterSet({"q": "parkerplumbing"}, CloudflareLoadBalancer.objects.all()).qs.count(),
             1,
         )

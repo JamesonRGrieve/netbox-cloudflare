@@ -20,9 +20,7 @@ from ..models import (
 
 
 class CloudflareTunnelSerializer(NetBoxModelSerializer):
-    url = serializers.HyperlinkedIdentityField(
-        view_name="plugins-api:netbox_cloudflare-api:cloudflaretunnel-detail"
-    )
+    url = serializers.HyperlinkedIdentityField(view_name="plugins-api:netbox_cloudflare-api:cloudflaretunnel-detail")
 
     class Meta:
         model = CloudflareTunnel
@@ -43,9 +41,7 @@ class CloudflareTunnelSerializer(NetBoxModelSerializer):
 
 
 class CloudflareIngressSerializer(NetBoxModelSerializer):
-    url = serializers.HyperlinkedIdentityField(
-        view_name="plugins-api:netbox_cloudflare-api:cloudflareingress-detail"
-    )
+    url = serializers.HyperlinkedIdentityField(view_name="plugins-api:netbox_cloudflare-api:cloudflareingress-detail")
     tunnel = CloudflareTunnelSerializer(nested=True)
 
     class Meta:
@@ -69,9 +65,7 @@ class CloudflareIngressSerializer(NetBoxModelSerializer):
 
 
 class CloudflareRecordSerializer(NetBoxModelSerializer):
-    url = serializers.HyperlinkedIdentityField(
-        view_name="plugins-api:netbox_cloudflare-api:cloudflarerecord-detail"
-    )
+    url = serializers.HyperlinkedIdentityField(view_name="plugins-api:netbox_cloudflare-api:cloudflarerecord-detail")
     zone = ZoneSerializer(nested=True)
     tunnel = CloudflareTunnelSerializer(nested=True, required=False, allow_null=True)
 
@@ -117,9 +111,7 @@ class CloudflareWAFRuleZoneSerializer(serializers.ModelSerializer):
 
 
 class CloudflareWAFRuleSerializer(NetBoxModelSerializer):
-    url = serializers.HyperlinkedIdentityField(
-        view_name="plugins-api:netbox_cloudflare-api:cloudflarewafrule-detail"
-    )
+    url = serializers.HyperlinkedIdentityField(view_name="plugins-api:netbox_cloudflare-api:cloudflarewafrule-detail")
     zones = ZoneSerializer(nested=True, many=True, read_only=True)
     zone_assignments = CloudflareWAFRuleZoneSerializer(many=True, required=False)
     ip_alias = AliasSerializer(nested=True, required=False, allow_null=True)
@@ -197,9 +189,7 @@ class CloudflareZoneSettingsSerializer(NetBoxModelSerializer):
 
 
 class CloudflareMonitorSerializer(NetBoxModelSerializer):
-    url = serializers.HyperlinkedIdentityField(
-        view_name="plugins-api:netbox_cloudflare-api:cloudflaremonitor-detail"
-    )
+    url = serializers.HyperlinkedIdentityField(view_name="plugins-api:netbox_cloudflare-api:cloudflaremonitor-detail")
 
     class Meta:
         model = CloudflareMonitor
@@ -234,9 +224,7 @@ class CloudflareMonitorSerializer(NetBoxModelSerializer):
 
 
 class CloudflareLBPoolSerializer(NetBoxModelSerializer):
-    url = serializers.HyperlinkedIdentityField(
-        view_name="plugins-api:netbox_cloudflare-api:cloudflarelbpool-detail"
-    )
+    url = serializers.HyperlinkedIdentityField(view_name="plugins-api:netbox_cloudflare-api:cloudflarelbpool-detail")
     monitor = CloudflareMonitorSerializer(nested=True, required=False, allow_null=True)
 
     class Meta:
@@ -261,9 +249,7 @@ class CloudflareLBPoolSerializer(NetBoxModelSerializer):
 
 
 class CloudflareLBOriginSerializer(NetBoxModelSerializer):
-    url = serializers.HyperlinkedIdentityField(
-        view_name="plugins-api:netbox_cloudflare-api:cloudflarelborigin-detail"
-    )
+    url = serializers.HyperlinkedIdentityField(view_name="plugins-api:netbox_cloudflare-api:cloudflarelborigin-detail")
     pool = CloudflareLBPoolSerializer(nested=True)
 
     class Meta:

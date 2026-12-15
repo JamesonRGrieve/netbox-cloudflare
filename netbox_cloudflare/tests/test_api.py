@@ -137,7 +137,7 @@ class CloudflareWAFRuleAPITest(*_CRUD):
             },
             {
                 "phase": "http_ratelimit",
-                "expression": "(http.request.uri.path eq \"/login\")",
+                "expression": '(http.request.uri.path eq "/login")',
                 "action": "managed_challenge",
                 "order": 20,
                 "ratelimit_threshold": 10,
@@ -174,9 +174,7 @@ class CloudflareWAFRuleAPITest(*_CRUD):
         self.add_permissions("netbox_cloudflare.change_cloudflarewafrule")
         rule = make_waf_rule([self.zone], expression="r", action="log", order=50)
         payload = {"zone_assignments": [{"zone": self.zone2.pk, "enabled": True}]}
-        response = self.client.patch(
-            self._get_detail_url(rule), payload, format="json", **self.header
-        )
+        response = self.client.patch(self._get_detail_url(rule), payload, format="json", **self.header)
         self.assertHttpStatus(response, 200)
         self.assertEqual(
             {za.zone_id: za.enabled for za in rule.zone_assignments.all()},
@@ -222,13 +220,26 @@ class CloudflareMonitorAPITest(*_CRUD):
             make_monitor(f"ex-mon{i}")
         cls.create_data = [
             {
-                "name": "wp-https", "account": "omg", "type": "https", "method": "GET",
-                "path": "/", "expected_codes": "200", "expected_body": "<html",
-                "probe_zone": "tolleytire.com", "interval": 60, "timeout": 5, "retries": 2,
+                "name": "wp-https",
+                "account": "omg",
+                "type": "https",
+                "method": "GET",
+                "path": "/",
+                "expected_codes": "200",
+                "expected_body": "<html",
+                "probe_zone": "tolleytire.com",
+                "interval": 60,
+                "timeout": 5,
+                "retries": 2,
             },
             {
-                "name": "wp-https-strict", "account": "omg", "type": "https", "path": "/",
-                "expected_codes": "2xx", "consecutive_down": 3, "consecutive_up": 2,
+                "name": "wp-https-strict",
+                "account": "omg",
+                "type": "https",
+                "path": "/",
+                "expected_codes": "2xx",
+                "consecutive_down": 3,
+                "consecutive_up": 2,
             },
             {"name": "mail-tcp", "account": "omg", "type": "tcp", "port": 25},
         ]
@@ -260,18 +271,19 @@ class CloudflareLBOriginAPITest(*_CRUD):
     def setUpTestData(cls):
         pool = make_pool("origin-api-pool")
         CloudflareLBOrigin.objects.bulk_create(
-            [
-                CloudflareLBOrigin(pool=pool, name=f"ex{i}", address=f"203.0.113.{i + 1}")
-                for i in range(3)
-            ]
+            [CloudflareLBOrigin(pool=pool, name=f"ex{i}", address=f"203.0.113.{i + 1}") for i in range(3)]
         )
         cls.create_data = [
             {
-                "pool": pool.pk, "name": "omg-wan", "address": "203.0.113.100",
+                "pool": pool.pk,
+                "name": "omg-wan",
+                "address": "203.0.113.100",
                 "header": {"Host": ["tolleytire.com"]},
             },
             {
-                "pool": pool.pk, "name": "house-wan", "address": "198.18.0.100",
+                "pool": pool.pk,
+                "name": "house-wan",
+                "address": "198.18.0.100",
                 "weight": Decimal("0.500"),
             },
             {"pool": pool.pk, "name": "disabled", "address": "198.18.0.101", "enabled": False},
@@ -288,10 +300,7 @@ class CloudflareLoadBalancerAPITest(*_CRUD):
         zone = make_zone("tolleytire.com")
         pool = make_pool("lb-api-pool")
         CloudflareLoadBalancer.objects.bulk_create(
-            [
-                CloudflareLoadBalancer(zone=zone, name=f"ex{i}.tolleytire.com")
-                for i in range(3)
-            ]
+            [CloudflareLoadBalancer(zone=zone, name=f"ex{i}.tolleytire.com") for i in range(3)]
         )
         cls.create_data = [
             {"zone": zone.pk, "name": "tolleytire.com", "fallback_pool": pool.pk},
@@ -311,23 +320,12 @@ class CloudflareLBDefaultPoolAPITest(*_CRUD):
         # One existing row per load balancer: the bulk update sets every row to the same order,
         # which (lb, order) uniqueness only allows when no two rows share a load balancer.
         existing = [make_pool(f"dp-ex{i}") for i in range(3)]
-        existing_lbs = [
-            CloudflareLoadBalancer.objects.create(zone=zone, name=f"ex{i}.dp.example")
-            for i in range(3)
-        ]
+        existing_lbs = [CloudflareLoadBalancer.objects.create(zone=zone, name=f"ex{i}.dp.example") for i in range(3)]
         CloudflareLBDefaultPool.objects.bulk_create(
-            [
-                CloudflareLBDefaultPool(load_balancer=existing_lbs[i], pool=p, order=1)
-                for i, p in enumerate(existing)
-            ]
+            [CloudflareLBDefaultPool(load_balancer=existing_lbs[i], pool=p, order=1) for i, p in enumerate(existing)]
         )
         # Each row needs a distinct (lb, order) AND a distinct (lb, pool), so give the created
         # rows their own load balancers.
         fresh = [make_pool(f"dp-new{i}") for i in range(3)]
-        lbs = [
-            CloudflareLoadBalancer.objects.create(zone=zone, name=f"new{i}.dp.example")
-            for i in range(3)
-        ]
-        cls.create_data = [
-            {"load_balancer": lbs[i].pk, "pool": fresh[i].pk, "order": i + 1} for i in range(3)
-        ]
+        lbs = [CloudflareLoadBalancer.objects.create(zone=zone, name=f"new{i}.dp.example") for i in range(3)]
+        cls.create_data = [{"load_balancer": lbs[i].pk, "pool": fresh[i].pk, "order": i + 1} for i in range(3)]

@@ -47,7 +47,9 @@ class CloudflareRecordViewSet(NetBoxModelViewSet):
 
 
 class CloudflareWAFRuleViewSet(NetBoxModelViewSet):
-    queryset = CloudflareWAFRule.objects.prefetch_related("zones", "zone_assignments", "zone_assignments__zone", "ip_alias", "tags")
+    queryset = CloudflareWAFRule.objects.prefetch_related(
+        "zones", "zone_assignments", "zone_assignments__zone", "ip_alias", "tags"
+    )
     serializer_class = CloudflareWAFRuleSerializer
     filterset_class = filtersets.CloudflareWAFRuleFilterSet
 
@@ -77,16 +79,12 @@ class CloudflareLBOriginViewSet(NetBoxModelViewSet):
 
 
 class CloudflareLoadBalancerViewSet(NetBoxModelViewSet):
-    queryset = CloudflareLoadBalancer.objects.prefetch_related(
-        "zone", "fallback_pool", "pool_assignments", "tags"
-    )
+    queryset = CloudflareLoadBalancer.objects.prefetch_related("zone", "fallback_pool", "pool_assignments", "tags")
     serializer_class = CloudflareLoadBalancerSerializer
     filterset_class = filtersets.CloudflareLoadBalancerFilterSet
 
 
 class CloudflareLBDefaultPoolViewSet(NetBoxModelViewSet):
-    queryset = CloudflareLBDefaultPool.objects.prefetch_related(
-        "load_balancer", "pool", "tags"
-    )
+    queryset = CloudflareLBDefaultPool.objects.prefetch_related("load_balancer", "pool", "tags")
     serializer_class = CloudflareLBDefaultPoolSerializer
     filterset_class = filtersets.CloudflareLBDefaultPoolFilterSet

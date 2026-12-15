@@ -48,23 +48,18 @@ class CloudflareTunnel(NetBoxModel):
     cloudflared UUID written back here once the tunnel exists."""
 
     name = models.CharField(max_length=100, unique=True)
-    account = models.CharField(
-        max_length=100, help_text="Cloudflare account id/slug that owns this tunnel."
-    )
+    account = models.CharField(max_length=100, help_text="Cloudflare account id/slug that owns this tunnel.")
     tunnel_id = models.CharField(
         max_length=64,
         blank=True,
-        help_text="The cloudflared UUID, once the tunnel is created. Records CNAME to "
-        "<tunnel_id>.cfargotunnel.com.",
+        help_text="The cloudflared UUID, once the tunnel is created. Records CNAME to <tunnel_id>.cfargotunnel.com.",
     )
     comment = models.CharField(max_length=255, blank=True)
 
     class Meta:
         ordering = ["name"]
         verbose_name = "Cloudflare Tunnel"
-        constraints = [
-            models.UniqueConstraint(fields=["name"], name="netbox_cloudflare_tunnel_name")
-        ]
+        constraints = [models.UniqueConstraint(fields=["name"], name="netbox_cloudflare_tunnel_name")]
 
     def __str__(self):
         return self.name
@@ -88,9 +83,7 @@ class CloudflareIngress(NetBoxModel):
         blank=True,
         help_text="FQDN this rule matches (blank for the catch-all entry).",
     )
-    path = models.CharField(
-        max_length=255, blank=True, help_text="Optional path match (cloudflared path regex)."
-    )
+    path = models.CharField(max_length=255, blank=True, help_text="Optional path match (cloudflared path regex).")
     service = models.CharField(
         max_length=255,
         help_text="Origin service, e.g. http://192.168.7.234:80 or http_status:404.",
@@ -101,16 +94,14 @@ class CloudflareIngress(NetBoxModel):
     origin_request = models.JSONField(
         blank=True,
         null=True,
-        help_text="Per-rule originRequest overrides (e.g. {\"noTLSVerify\": true}).",
+        help_text='Per-rule originRequest overrides (e.g. {"noTLSVerify": true}).',
     )
 
     class Meta:
         ordering = ["tunnel", "order"]
         verbose_name = "Cloudflare Ingress Rule"
         constraints = [
-            models.UniqueConstraint(
-                fields=["tunnel", "order"], name="netbox_cloudflare_ingress_tunnel_order"
-            )
+            models.UniqueConstraint(fields=["tunnel", "order"], name="netbox_cloudflare_ingress_tunnel_order")
         ]
 
     def __str__(self):
@@ -135,15 +126,12 @@ class CloudflareRecord(NetBoxModel):
     name = models.CharField(max_length=255, help_text="Record name / subdomain, or @ for apex.")
     type = models.CharField(max_length=16, choices=CloudflareRecordTypeChoices)
     content = models.CharField(
-        max_length=2048, blank=True,
+        max_length=2048,
+        blank=True,
         help_text="Static target value (when not tunnel/DDNS driven). Up to Cloudflare's 2048-char limit, e.g. a DKIM TXT.",
     )
-    proxied = models.BooleanField(
-        default=True, help_text="Route through the Cloudflare edge (A/AAAA/CNAME only)."
-    )
-    ttl = models.PositiveIntegerField(
-        default=1, help_text="TTL in seconds; 1 means automatic (required when proxied)."
-    )
+    proxied = models.BooleanField(default=True, help_text="Route through the Cloudflare edge (A/AAAA/CNAME only).")
+    ttl = models.PositiveIntegerField(default=1, help_text="TTL in seconds; 1 means automatic (required when proxied).")
     priority = models.PositiveSmallIntegerField(
         null=True,
         blank=True,
@@ -155,8 +143,7 @@ class CloudflareRecord(NetBoxModel):
     ddns_source = models.CharField(
         max_length=255,
         blank=True,
-        help_text="Dynamic-IP source marker (e.g. the interface/device the live WAN IP is read "
-        "from).",
+        help_text="Dynamic-IP source marker (e.g. the interface/device the live WAN IP is read from).",
     )
     tunnel = models.ForeignKey(
         CloudflareTunnel,
@@ -315,8 +302,7 @@ class CloudflareWAFRuleZone(NetBoxModel):
         null=True,
         blank=True,
         default=None,
-        help_text="Override the rule's default enabled state for this zone. "
-        "Null = inherit from the rule.",
+        help_text="Override the rule's default enabled state for this zone. Null = inherit from the rule.",
     )
 
     class Meta:
@@ -435,9 +421,7 @@ class CloudflareMonitor(NetBoxModel):
     or it will report healthy while the site is down."""
 
     name = models.CharField(max_length=100, unique=True)
-    account = models.CharField(
-        max_length=100, help_text="Cloudflare account id/slug that owns this monitor."
-    )
+    account = models.CharField(max_length=100, help_text="Cloudflare account id/slug that owns this monitor.")
     type = models.CharField(
         max_length=16,
         choices=CloudflareMonitorTypeChoices,
@@ -455,9 +439,7 @@ class CloudflareMonitor(NetBoxModel):
         blank=True,
         help_text="Probe path, e.g. / or /health (http/https monitors only).",
     )
-    port = models.PositiveIntegerField(
-        null=True, blank=True, help_text="Probe port; defaults to the protocol's port."
-    )
+    port = models.PositiveIntegerField(null=True, blank=True, help_text="Probe port; defaults to the protocol's port.")
     expected_codes = models.CharField(
         max_length=32,
         blank=True,
@@ -479,13 +461,9 @@ class CloudflareMonitor(NetBoxModel):
         blank=True,
         help_text="Zone the probe resolves the origin against (sends SNI + Host for this name).",
     )
-    interval = models.PositiveIntegerField(
-        default=60, help_text="Seconds between probes."
-    )
+    interval = models.PositiveIntegerField(default=60, help_text="Seconds between probes.")
     timeout = models.PositiveIntegerField(default=5, help_text="Probe timeout, in seconds.")
-    retries = models.PositiveIntegerField(
-        default=2, help_text="Retries before an origin is marked unhealthy."
-    )
+    retries = models.PositiveIntegerField(default=2, help_text="Retries before an origin is marked unhealthy.")
     consecutive_up = models.PositiveIntegerField(
         null=True,
         blank=True,
@@ -495,17 +473,13 @@ class CloudflareMonitor(NetBoxModel):
         null=True, blank=True, help_text="Failed probes before an origin is withdrawn."
     )
     follow_redirects = models.BooleanField(default=False)
-    allow_insecure = models.BooleanField(
-        default=False, help_text="Accept an invalid TLS certificate from the origin."
-    )
+    allow_insecure = models.BooleanField(default=False, help_text="Accept an invalid TLS certificate from the origin.")
     description = models.CharField(max_length=200, blank=True)
 
     class Meta:
         ordering = ["name"]
         verbose_name = "Cloudflare Monitor"
-        constraints = [
-            models.UniqueConstraint(fields=["name"], name="netbox_cloudflare_monitor_name")
-        ]
+        constraints = [models.UniqueConstraint(fields=["name"], name="netbox_cloudflare_monitor_name")]
 
     def __str__(self):
         return self.name
@@ -525,13 +499,9 @@ class CloudflareMonitor(NetBoxModel):
             if not self.path:
                 raise ValidationError({"path": "Required for an http/https monitor."})
             if not self.expected_codes:
-                raise ValidationError(
-                    {"expected_codes": "Required for an http/https monitor."}
-                )
+                raise ValidationError({"expected_codes": "Required for an http/https monitor."})
         if self.timeout >= self.interval:
-            raise ValidationError(
-                {"timeout": "Timeout must be shorter than the probe interval."}
-            )
+            raise ValidationError({"timeout": "Timeout must be shorter than the probe interval."})
 
 
 class CloudflareLBPool(NetBoxModel):
@@ -540,9 +510,7 @@ class CloudflareLBPool(NetBoxModel):
     load balancer that lists it."""
 
     name = models.CharField(max_length=100, unique=True)
-    account = models.CharField(
-        max_length=100, help_text="Cloudflare account id/slug that owns this pool."
-    )
+    account = models.CharField(max_length=100, help_text="Cloudflare account id/slug that owns this pool.")
     monitor = models.ForeignKey(
         CloudflareMonitor,
         on_delete=models.PROTECT,
@@ -564,9 +532,7 @@ class CloudflareLBPool(NetBoxModel):
     class Meta:
         ordering = ["name"]
         verbose_name = "Cloudflare LB Pool"
-        constraints = [
-            models.UniqueConstraint(fields=["name"], name="netbox_cloudflare_lb_pool_name")
-        ]
+        constraints = [models.UniqueConstraint(fields=["name"], name="netbox_cloudflare_lb_pool_name")]
 
     def __str__(self):
         return self.name
@@ -591,9 +557,7 @@ class CloudflareLBOrigin(NetBoxModel):
         help_text="The pool this origin belongs to.",
     )
     name = models.CharField(max_length=100, help_text="Origin name within the pool.")
-    address = models.CharField(
-        max_length=255, help_text="Public IP or hostname Cloudflare's edge connects to."
-    )
+    address = models.CharField(max_length=255, help_text="Public IP or hostname Cloudflare's edge connects to.")
     enabled = models.BooleanField(default=True)
     weight = models.DecimalField(
         max_digits=4,
@@ -610,11 +574,7 @@ class CloudflareLBOrigin(NetBoxModel):
     class Meta:
         ordering = ["pool", "name"]
         verbose_name = "Cloudflare LB Origin"
-        constraints = [
-            models.UniqueConstraint(
-                fields=["pool", "name"], name="netbox_cloudflare_lb_origin_pool_name"
-            )
-        ]
+        constraints = [models.UniqueConstraint(fields=["pool", "name"], name="netbox_cloudflare_lb_origin_pool_name")]
 
     def __str__(self):
         return f"{self.pool}: {self.name} ({self.address})"
@@ -640,9 +600,7 @@ class CloudflareLoadBalancer(NetBoxModel):
         related_name="load_balancers",
         help_text="The DNS zone (netbox_dns) the balanced hostname lives in.",
     )
-    name = models.CharField(
-        max_length=255, help_text="The balanced FQDN, e.g. tolleytire.com or www.tolleytire.com."
-    )
+    name = models.CharField(max_length=255, help_text="The balanced FQDN, e.g. tolleytire.com or www.tolleytire.com.")
     default_pools = models.ManyToManyField(
         CloudflareLBPool,
         through="CloudflareLBDefaultPool",
@@ -683,11 +641,7 @@ class CloudflareLoadBalancer(NetBoxModel):
     class Meta:
         ordering = ["zone", "name"]
         verbose_name = "Cloudflare Load Balancer"
-        constraints = [
-            models.UniqueConstraint(
-                fields=["zone", "name"], name="netbox_cloudflare_lb_zone_name"
-            )
-        ]
+        constraints = [models.UniqueConstraint(fields=["zone", "name"], name="netbox_cloudflare_lb_zone_name")]
 
     def __str__(self):
         return self.name
@@ -701,9 +655,7 @@ class CloudflareLoadBalancer(NetBoxModel):
     def clean(self):
         super().clean()
         if self.proxied and self.ttl:
-            raise ValidationError(
-                {"ttl": "A proxied load balancer's TTL is always automatic; leave it unset."}
-            )
+            raise ValidationError({"ttl": "A proxied load balancer's TTL is always automatic; leave it unset."})
         if not self.proxied:
             raise ValidationError(
                 {
@@ -725,23 +677,15 @@ class CloudflareLBDefaultPool(NetBoxModel):
         on_delete=models.CASCADE,
         related_name="pool_assignments",
     )
-    pool = models.ForeignKey(
-        CloudflareLBPool, on_delete=models.PROTECT, related_name="pool_assignments"
-    )
-    order = models.PositiveIntegerField(
-        default=100, help_text="Failover priority; lower is preferred."
-    )
+    pool = models.ForeignKey(CloudflareLBPool, on_delete=models.PROTECT, related_name="pool_assignments")
+    order = models.PositiveIntegerField(default=100, help_text="Failover priority; lower is preferred.")
 
     class Meta:
         ordering = ["load_balancer", "order"]
         verbose_name = "Cloudflare LB Default Pool"
         constraints = [
-            models.UniqueConstraint(
-                fields=["load_balancer", "order"], name="netbox_cloudflare_lb_default_pool_order"
-            ),
-            models.UniqueConstraint(
-                fields=["load_balancer", "pool"], name="netbox_cloudflare_lb_default_pool_unique"
-            ),
+            models.UniqueConstraint(fields=["load_balancer", "order"], name="netbox_cloudflare_lb_default_pool_order"),
+            models.UniqueConstraint(fields=["load_balancer", "pool"], name="netbox_cloudflare_lb_default_pool_unique"),
         ]
 
     def __str__(self):
