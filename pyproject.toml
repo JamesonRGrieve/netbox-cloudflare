@@ -18,7 +18,7 @@ classifiers = [
     "Framework :: Django",
     "Programming Language :: Python :: 3",
 ]
-dependencies = ["netbox-plugin-dns"]
+dependencies = ["netbox-plugin-dns", "netbox-pf"]
 
 [project.urls]
 Repository = "https://github.com/JamesonRGrieve/netbox-cloudflare"
