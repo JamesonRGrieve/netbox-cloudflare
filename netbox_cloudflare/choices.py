@@ -3,6 +3,8 @@
 ``cloudflare/cloudflare`` terraform provider applies (record ``type``, ruleset ``phase``,
 rule ``action``) so the tofu module reads them back verbatim."""
 
+from typing import Any, ClassVar
+
 from utilities.choices import ChoiceSet
 
 
@@ -16,7 +18,7 @@ class CloudflareRecordTypeChoices(ChoiceSet):
     MX = "MX"
     SRV = "SRV"
     CAA = "CAA"
-    CHOICES = [
+    CHOICES = (
         (A, "A", "blue"),
         (AAAA, "AAAA", "indigo"),
         (CNAME, "CNAME", "cyan"),
@@ -24,7 +26,7 @@ class CloudflareRecordTypeChoices(ChoiceSet):
         (MX, "MX", "orange"),
         (SRV, "SRV", "purple"),
         (CAA, "CAA", "green"),
-    ]
+    )
 
 
 class CloudflareMinTLSChoices(ChoiceSet):
@@ -34,12 +36,12 @@ class CloudflareMinTLSChoices(ChoiceSet):
     TLS_1_1 = "1.1"
     TLS_1_2 = "1.2"
     TLS_1_3 = "1.3"
-    CHOICES = [
+    CHOICES = (
         (TLS_1_0, "TLS 1.0", "red"),
         (TLS_1_1, "TLS 1.1", "orange"),
         (TLS_1_2, "TLS 1.2", "green"),
         (TLS_1_3, "TLS 1.3", "blue"),
-    ]
+    )
 
 
 class CloudflareOnOffChoices(ChoiceSet):
@@ -47,14 +49,14 @@ class CloudflareOnOffChoices(ChoiceSet):
 
     ON = "on"
     OFF = "off"
-    CHOICES = [(ON, "On", "green"), (OFF, "Off", "red")]
+    CHOICES = ((ON, "On", "green"), (OFF, "Off", "red"))
 
 
 class CloudflareCipherChoices(ChoiceSet):
     """Cipher suites Cloudflare's edge accepts in a zone's ``ciphers`` setting (BoringSSL names). The
     first six are the AEAD suites (AES-GCM, ChaCha20-Poly1305); the rest are CBC or legacy."""
 
-    CHOICES = [
+    CHOICES: ClassVar[Any] = [
         (c, c)
         for c in (
             "ECDHE-ECDSA-AES128-GCM-SHA256",
@@ -91,12 +93,12 @@ class CloudflareSSLModeChoices(ChoiceSet):
     FLEXIBLE = "flexible"
     FULL = "full"
     STRICT = "strict"
-    CHOICES = [
+    CHOICES = (
         (OFF, "Off", "red"),
         (FLEXIBLE, "Flexible", "orange"),
         (FULL, "Full", "blue"),
         (STRICT, "Full (strict)", "green"),
-    ]
+    )
 
 
 class CloudflareWAFPhaseChoices(ChoiceSet):
@@ -105,11 +107,11 @@ class CloudflareWAFPhaseChoices(ChoiceSet):
     CUSTOM = "http_request_firewall_custom"
     RATELIMIT = "http_ratelimit"
     MANAGED = "http_request_firewall_managed"
-    CHOICES = [
+    CHOICES = (
         (CUSTOM, "Custom firewall (http_request_firewall_custom)", "blue"),
         (RATELIMIT, "Rate limit (http_ratelimit)", "orange"),
         (MANAGED, "Managed firewall (http_request_firewall_managed)", "purple"),
-    ]
+    )
 
 
 class CloudflareWAFActionChoices(ChoiceSet):
@@ -122,7 +124,7 @@ class CloudflareWAFActionChoices(ChoiceSet):
     SKIP = "skip"
     LOG = "log"
     ALLOW = "allow"
-    CHOICES = [
+    CHOICES = (
         (BLOCK, "Block", "red"),
         (CHALLENGE, "Challenge", "orange"),
         (JS_CHALLENGE, "JS challenge", "yellow"),
@@ -130,7 +132,7 @@ class CloudflareWAFActionChoices(ChoiceSet):
         (SKIP, "Skip", "gray"),
         (LOG, "Log", "blue"),
         (ALLOW, "Allow", "green"),
-    ]
+    )
 
 
 class CloudflareMonitorTypeChoices(ChoiceSet):
@@ -142,14 +144,14 @@ class CloudflareMonitorTypeChoices(ChoiceSet):
     UDP_ICMP = "udp_icmp"
     ICMP_PING = "icmp_ping"
     SMTP = "smtp"
-    CHOICES = [
+    CHOICES = (
         (HTTPS, "HTTPS", "green"),
         (HTTP, "HTTP", "blue"),
         (TCP, "TCP", "cyan"),
         (UDP_ICMP, "UDP-ICMP", "gray"),
         (ICMP_PING, "ICMP ping", "gray"),
         (SMTP, "SMTP", "orange"),
-    ]
+    )
 
 
 class CloudflareMonitorMethodChoices(ChoiceSet):
@@ -158,7 +160,7 @@ class CloudflareMonitorMethodChoices(ChoiceSet):
     GET = "GET"
     HEAD = "HEAD"
     POST = "POST"
-    CHOICES = [(GET, "GET", "blue"), (HEAD, "HEAD", "gray"), (POST, "POST", "orange")]
+    CHOICES = ((GET, "GET", "blue"), (HEAD, "HEAD", "gray"), (POST, "POST", "orange"))
 
 
 class CloudflareLBSteeringChoices(ChoiceSet):
@@ -174,14 +176,14 @@ class CloudflareLBSteeringChoices(ChoiceSet):
     DYNAMIC_LATENCY = "dynamic_latency"
     PROXIMITY = "proximity"
     LEAST_OUTSTANDING_REQUESTS = "least_outstanding_requests"
-    CHOICES = [
+    CHOICES = (
         (OFF, "Off (ordered failover)", "green"),
         (GEO, "Geo", "blue"),
         (RANDOM, "Random", "gray"),
         (DYNAMIC_LATENCY, "Dynamic latency", "cyan"),
         (PROXIMITY, "Proximity", "indigo"),
         (LEAST_OUTSTANDING_REQUESTS, "Least outstanding requests", "purple"),
-    ]
+    )
 
 
 class CloudflareLBSessionAffinityChoices(ChoiceSet):
@@ -191,9 +193,9 @@ class CloudflareLBSessionAffinityChoices(ChoiceSet):
     COOKIE = "cookie"
     IP_COOKIE = "ip_cookie"
     HEADER = "header"
-    CHOICES = [
+    CHOICES = (
         (NONE, "None", "gray"),
         (COOKIE, "Cookie", "blue"),
         (IP_COOKIE, "IP + cookie", "cyan"),
         (HEADER, "Header", "purple"),
-    ]
+    )

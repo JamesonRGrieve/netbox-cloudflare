@@ -11,9 +11,9 @@ from utilities.forms.fields import (
 from utilities.forms.rendering import FieldSet
 
 from .choices import (
-    CloudflareMinTLSChoices,
     CloudflareCipherChoices,
     CloudflareLBSteeringChoices,
+    CloudflareMinTLSChoices,
     CloudflareMonitorTypeChoices,
     CloudflareRecordTypeChoices,
     CloudflareSSLModeChoices,
@@ -39,7 +39,7 @@ class CloudflareTunnelForm(NetBoxModelForm):
 
     class Meta:
         model = CloudflareTunnel
-        fields = ["name", "account", "tunnel_id", "comment", "tags"]
+        fields = ("name", "account", "tunnel_id", "comment", "tags")
 
 
 class CloudflareTunnelFilterForm(NetBoxModelFilterSetForm):
@@ -58,7 +58,7 @@ class CloudflareIngressForm(NetBoxModelForm):
 
     class Meta:
         model = CloudflareIngress
-        fields = ["tunnel", "hostname", "path", "service", "order", "origin_request", "tags"]
+        fields = ("tunnel", "hostname", "path", "service", "order", "origin_request", "tags")
 
 
 class CloudflareIngressFilterForm(NetBoxModelFilterSetForm):
@@ -81,7 +81,7 @@ class CloudflareRecordForm(NetBoxModelForm):
 
     class Meta:
         model = CloudflareRecord
-        fields = [
+        fields = (
             "zone",
             "name",
             "type",
@@ -94,7 +94,7 @@ class CloudflareRecordForm(NetBoxModelForm):
             "tunnel",
             "unmanaged",
             "tags",
-        ]
+        )
 
 
 class CloudflareRecordFilterForm(NetBoxModelFilterSetForm):
@@ -121,7 +121,7 @@ class CloudflareWAFRuleForm(NetBoxModelForm):
 
     class Meta:
         model = CloudflareWAFRule
-        fields = [
+        fields = (
             "zones",
             "phase",
             "description",
@@ -133,7 +133,7 @@ class CloudflareWAFRuleForm(NetBoxModelForm):
             "ratelimit_period",
             "ip_alias",
             "tags",
-        ]
+        )
 
 
 class CloudflareWAFRuleFilterForm(NetBoxModelFilterSetForm):
@@ -166,7 +166,7 @@ class CloudflareZoneSettingsForm(NetBoxModelForm):
 
     class Meta:
         model = CloudflareZoneSettings
-        fields = [
+        fields = (
             "zone",
             "bot_fight_mode",
             "ssl_mode",
@@ -181,7 +181,7 @@ class CloudflareZoneSettingsForm(NetBoxModelForm):
             "hsts_nosniff",
             "email_obfuscation",
             "tags",
-        ]
+        )
 
 
 class CloudflareZoneSettingsFilterForm(NetBoxModelFilterSetForm):
@@ -221,7 +221,7 @@ class CloudflareMonitorForm(NetBoxModelForm):
 
     class Meta:
         model = CloudflareMonitor
-        fields = [
+        fields = (
             "name",
             "account",
             "type",
@@ -241,7 +241,7 @@ class CloudflareMonitorForm(NetBoxModelForm):
             "allow_insecure",
             "description",
             "tags",
-        ]
+        )
 
 
 class CloudflareMonitorFilterForm(NetBoxModelFilterSetForm):
@@ -261,7 +261,7 @@ class CloudflareLBPoolForm(NetBoxModelForm):
 
     class Meta:
         model = CloudflareLBPool
-        fields = [
+        fields = (
             "name",
             "account",
             "monitor",
@@ -270,7 +270,7 @@ class CloudflareLBPoolForm(NetBoxModelForm):
             "notification_email",
             "description",
             "tags",
-        ]
+        )
 
 
 class CloudflareLBPoolFilterForm(NetBoxModelFilterSetForm):
@@ -293,7 +293,7 @@ class CloudflareLBOriginForm(NetBoxModelForm):
 
     class Meta:
         model = CloudflareLBOrigin
-        fields = ["pool", "name", "address", "enabled", "weight", "header", "tags"]
+        fields = ("pool", "name", "address", "enabled", "weight", "header", "tags")
 
 
 class CloudflareLBOriginFilterForm(NetBoxModelFilterSetForm):
@@ -315,7 +315,7 @@ class CloudflareLoadBalancerForm(NetBoxModelForm):
 
     class Meta:
         model = CloudflareLoadBalancer
-        fields = [
+        fields = (
             "zone",
             "name",
             "fallback_pool",
@@ -326,7 +326,7 @@ class CloudflareLoadBalancerForm(NetBoxModelForm):
             "ttl",
             "description",
             "tags",
-        ]
+        )
 
 
 class CloudflareLoadBalancerFilterForm(NetBoxModelFilterSetForm):
@@ -348,7 +348,7 @@ class CloudflareLBDefaultPoolForm(NetBoxModelForm):
 
     class Meta:
         model = CloudflareLBDefaultPool
-        fields = ["load_balancer", "pool", "order", "tags"]
+        fields = ("load_balancer", "pool", "order", "tags")
 
 
 class CloudflareLBDefaultPoolFilterForm(NetBoxModelFilterSetForm):

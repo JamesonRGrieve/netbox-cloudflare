@@ -22,8 +22,8 @@ router, power, or ISP), unlike any load balancer running *at* that origin:
   standby.
 """
 
-from django.core.exceptions import ValidationError
 from django.contrib.postgres.fields import ArrayField
+from django.core.exceptions import ValidationError
 from django.db import models
 from django.urls import reverse
 from netbox.models import NetBoxModel
@@ -57,9 +57,9 @@ class CloudflareTunnel(NetBoxModel):
     comment = models.CharField(max_length=255, blank=True)
 
     class Meta:
-        ordering = ["name"]
+        ordering = ("name",)
         verbose_name = "Cloudflare Tunnel"
-        constraints = [models.UniqueConstraint(fields=["name"], name="netbox_cloudflare_tunnel_name")]
+        constraints = (models.UniqueConstraint(fields=["name"], name="netbox_cloudflare_tunnel_name"),)
 
     def __str__(self):
         return self.name
@@ -98,11 +98,11 @@ class CloudflareIngress(NetBoxModel):
     )
 
     class Meta:
-        ordering = ["tunnel", "order"]
+        ordering = ("tunnel", "order")
         verbose_name = "Cloudflare Ingress Rule"
-        constraints = [
-            models.UniqueConstraint(fields=["tunnel", "order"], name="netbox_cloudflare_ingress_tunnel_order")
-        ]
+        constraints = (
+            models.UniqueConstraint(fields=["tunnel", "order"], name="netbox_cloudflare_ingress_tunnel_order"),
+        )
 
     def __str__(self):
         target = self.hostname or "(catch-all)"
@@ -162,14 +162,14 @@ class CloudflareRecord(NetBoxModel):
     )
 
     class Meta:
-        ordering = ["zone", "name", "type"]
+        ordering = ("zone", "name", "type")
         verbose_name = "Cloudflare Record"
-        constraints = [
+        constraints = (
             models.UniqueConstraint(
                 fields=["zone", "name", "type", "content"],
                 name="netbox_cloudflare_record_zone_name_type_content",
-            )
-        ]
+            ),
+        )
 
     def __str__(self):
         return f"{self.name} [{self.type}] @ {self.zone}"
@@ -249,7 +249,7 @@ class CloudflareWAFRule(NetBoxModel):
     )
 
     class Meta:
-        ordering = ["order"]
+        ordering = ("order",)
         verbose_name = "Cloudflare WAF Rule"
 
     def __str__(self):
@@ -306,14 +306,14 @@ class CloudflareWAFRuleZone(NetBoxModel):
     )
 
     class Meta:
-        ordering = ["rule", "zone"]
+        ordering = ("rule", "zone")
         verbose_name = "WAF Rule Zone Assignment"
-        constraints = [
+        constraints = (
             models.UniqueConstraint(
                 fields=["rule", "zone"],
                 name="netbox_cloudflare_waf_rule_zone_unique",
-            )
-        ]
+            ),
+        )
 
     def __str__(self):
         state = "inherit" if self.enabled is None else ("enabled" if self.enabled else "disabled")
@@ -399,7 +399,7 @@ class CloudflareZoneSettings(NetBoxModel):
     )
 
     class Meta:
-        ordering = ["zone"]
+        ordering = ("zone",)
         verbose_name = "Cloudflare Zone Settings"
         verbose_name_plural = "Cloudflare Zone Settings"
 
@@ -477,9 +477,9 @@ class CloudflareMonitor(NetBoxModel):
     description = models.CharField(max_length=200, blank=True)
 
     class Meta:
-        ordering = ["name"]
+        ordering = ("name",)
         verbose_name = "Cloudflare Monitor"
-        constraints = [models.UniqueConstraint(fields=["name"], name="netbox_cloudflare_monitor_name")]
+        constraints = (models.UniqueConstraint(fields=["name"], name="netbox_cloudflare_monitor_name"),)
 
     def __str__(self):
         return self.name
@@ -530,9 +530,9 @@ class CloudflareLBPool(NetBoxModel):
     description = models.CharField(max_length=200, blank=True)
 
     class Meta:
-        ordering = ["name"]
+        ordering = ("name",)
         verbose_name = "Cloudflare LB Pool"
-        constraints = [models.UniqueConstraint(fields=["name"], name="netbox_cloudflare_lb_pool_name")]
+        constraints = (models.UniqueConstraint(fields=["name"], name="netbox_cloudflare_lb_pool_name"),)
 
     def __str__(self):
         return self.name
@@ -572,9 +572,9 @@ class CloudflareLBOrigin(NetBoxModel):
     )
 
     class Meta:
-        ordering = ["pool", "name"]
+        ordering = ("pool", "name")
         verbose_name = "Cloudflare LB Origin"
-        constraints = [models.UniqueConstraint(fields=["pool", "name"], name="netbox_cloudflare_lb_origin_pool_name")]
+        constraints = (models.UniqueConstraint(fields=["pool", "name"], name="netbox_cloudflare_lb_origin_pool_name"),)
 
     def __str__(self):
         return f"{self.pool}: {self.name} ({self.address})"
@@ -639,9 +639,9 @@ class CloudflareLoadBalancer(NetBoxModel):
     description = models.CharField(max_length=200, blank=True)
 
     class Meta:
-        ordering = ["zone", "name"]
+        ordering = ("zone", "name")
         verbose_name = "Cloudflare Load Balancer"
-        constraints = [models.UniqueConstraint(fields=["zone", "name"], name="netbox_cloudflare_lb_zone_name")]
+        constraints = (models.UniqueConstraint(fields=["zone", "name"], name="netbox_cloudflare_lb_zone_name"),)
 
     def __str__(self):
         return self.name
@@ -681,12 +681,12 @@ class CloudflareLBDefaultPool(NetBoxModel):
     order = models.PositiveIntegerField(default=100, help_text="Failover priority; lower is preferred.")
 
     class Meta:
-        ordering = ["load_balancer", "order"]
+        ordering = ("load_balancer", "order")
         verbose_name = "Cloudflare LB Default Pool"
-        constraints = [
+        constraints = (
             models.UniqueConstraint(fields=["load_balancer", "order"], name="netbox_cloudflare_lb_default_pool_order"),
             models.UniqueConstraint(fields=["load_balancer", "pool"], name="netbox_cloudflare_lb_default_pool_unique"),
-        ]
+        )
 
     def __str__(self):
         return f"{self.load_balancer}[{self.order}]: {self.pool}"

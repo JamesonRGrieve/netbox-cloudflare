@@ -24,7 +24,7 @@ class CloudflareTunnelSerializer(NetBoxModelSerializer):
 
     class Meta:
         model = CloudflareTunnel
-        fields = [
+        fields = (
             "id",
             "url",
             "display",
@@ -36,8 +36,8 @@ class CloudflareTunnelSerializer(NetBoxModelSerializer):
             "custom_fields",
             "created",
             "last_updated",
-        ]
-        brief_fields = ["id", "url", "display", "name", "account", "tunnel_id"]
+        )
+        brief_fields = ("id", "url", "display", "name", "account", "tunnel_id")
 
 
 class CloudflareIngressSerializer(NetBoxModelSerializer):
@@ -46,7 +46,7 @@ class CloudflareIngressSerializer(NetBoxModelSerializer):
 
     class Meta:
         model = CloudflareIngress
-        fields = [
+        fields = (
             "id",
             "url",
             "display",
@@ -60,8 +60,8 @@ class CloudflareIngressSerializer(NetBoxModelSerializer):
             "custom_fields",
             "created",
             "last_updated",
-        ]
-        brief_fields = ["id", "url", "display", "tunnel", "hostname", "service", "order"]
+        )
+        brief_fields = ("id", "url", "display", "tunnel", "hostname", "service", "order")
 
 
 class CloudflareRecordSerializer(NetBoxModelSerializer):
@@ -71,7 +71,7 @@ class CloudflareRecordSerializer(NetBoxModelSerializer):
 
     class Meta:
         model = CloudflareRecord
-        fields = [
+        fields = (
             "id",
             "url",
             "display",
@@ -90,8 +90,8 @@ class CloudflareRecordSerializer(NetBoxModelSerializer):
             "custom_fields",
             "created",
             "last_updated",
-        ]
-        brief_fields = ["id", "url", "display", "zone", "name", "type"]
+        )
+        brief_fields = ("id", "url", "display", "zone", "name", "type")
 
 
 def _zone_enabled_map(assignments):
@@ -107,7 +107,7 @@ class CloudflareWAFRuleZoneSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = CloudflareWAFRuleZone
-        fields = ["id", "zone", "enabled"]
+        fields = ("id", "zone", "enabled")
 
 
 class CloudflareWAFRuleSerializer(NetBoxModelSerializer):
@@ -132,7 +132,7 @@ class CloudflareWAFRuleSerializer(NetBoxModelSerializer):
 
     class Meta:
         model = CloudflareWAFRule
-        fields = [
+        fields = (
             "id",
             "url",
             "display",
@@ -151,8 +151,8 @@ class CloudflareWAFRuleSerializer(NetBoxModelSerializer):
             "custom_fields",
             "created",
             "last_updated",
-        ]
-        brief_fields = ["id", "url", "display", "description", "phase", "action", "order"]
+        )
+        brief_fields = ("id", "url", "display", "description", "phase", "action", "order")
 
 
 class CloudflareZoneSettingsSerializer(NetBoxModelSerializer):
@@ -163,7 +163,7 @@ class CloudflareZoneSettingsSerializer(NetBoxModelSerializer):
 
     class Meta:
         model = CloudflareZoneSettings
-        fields = [
+        fields = (
             "id",
             "url",
             "display",
@@ -184,8 +184,8 @@ class CloudflareZoneSettingsSerializer(NetBoxModelSerializer):
             "custom_fields",
             "created",
             "last_updated",
-        ]
-        brief_fields = ["bot_fight_mode", "display", "id", "ssl_mode", "url", "zone"]
+        )
+        brief_fields = ("bot_fight_mode", "display", "id", "ssl_mode", "url", "zone")
 
 
 class CloudflareMonitorSerializer(NetBoxModelSerializer):
@@ -193,7 +193,7 @@ class CloudflareMonitorSerializer(NetBoxModelSerializer):
 
     class Meta:
         model = CloudflareMonitor
-        fields = [
+        fields = (
             "id",
             "url",
             "display",
@@ -219,8 +219,8 @@ class CloudflareMonitorSerializer(NetBoxModelSerializer):
             "custom_fields",
             "created",
             "last_updated",
-        ]
-        brief_fields = ["id", "url", "display", "name", "type"]
+        )
+        brief_fields = ("id", "url", "display", "name", "type")
 
 
 class CloudflareLBPoolSerializer(NetBoxModelSerializer):
@@ -229,7 +229,7 @@ class CloudflareLBPoolSerializer(NetBoxModelSerializer):
 
     class Meta:
         model = CloudflareLBPool
-        fields = [
+        fields = (
             "id",
             "url",
             "display",
@@ -244,8 +244,8 @@ class CloudflareLBPoolSerializer(NetBoxModelSerializer):
             "custom_fields",
             "created",
             "last_updated",
-        ]
-        brief_fields = ["id", "url", "display", "name", "enabled"]
+        )
+        brief_fields = ("id", "url", "display", "name", "enabled")
 
 
 class CloudflareLBOriginSerializer(NetBoxModelSerializer):
@@ -254,7 +254,7 @@ class CloudflareLBOriginSerializer(NetBoxModelSerializer):
 
     class Meta:
         model = CloudflareLBOrigin
-        fields = [
+        fields = (
             "id",
             "url",
             "display",
@@ -268,8 +268,8 @@ class CloudflareLBOriginSerializer(NetBoxModelSerializer):
             "custom_fields",
             "created",
             "last_updated",
-        ]
-        brief_fields = ["id", "url", "display", "pool", "name", "address"]
+        )
+        brief_fields = ("id", "url", "display", "pool", "name", "address")
 
 
 class CloudflareLoadBalancerSerializer(NetBoxModelSerializer):
@@ -281,7 +281,7 @@ class CloudflareLoadBalancerSerializer(NetBoxModelSerializer):
 
     class Meta:
         model = CloudflareLoadBalancer
-        fields = [
+        fields = (
             "id",
             "url",
             "display",
@@ -298,8 +298,8 @@ class CloudflareLoadBalancerSerializer(NetBoxModelSerializer):
             "custom_fields",
             "created",
             "last_updated",
-        ]
-        brief_fields = ["id", "url", "display", "zone", "name", "enabled"]
+        )
+        brief_fields = ("id", "url", "display", "zone", "name", "enabled")
 
 
 class CloudflareLBDefaultPoolSerializer(NetBoxModelSerializer):
@@ -311,7 +311,7 @@ class CloudflareLBDefaultPoolSerializer(NetBoxModelSerializer):
 
     class Meta:
         model = CloudflareLBDefaultPool
-        fields = [
+        fields = (
             "id",
             "url",
             "display",
@@ -322,5 +322,5 @@ class CloudflareLBDefaultPoolSerializer(NetBoxModelSerializer):
             "custom_fields",
             "created",
             "last_updated",
-        ]
-        brief_fields = ["id", "url", "display", "load_balancer", "pool", "order"]
+        )
+        brief_fields = ("id", "url", "display", "load_balancer", "pool", "order")

@@ -6,8 +6,8 @@ from netbox_dns.models import Zone
 from netbox_pf.models import Alias
 
 from .choices import (
-    CloudflareMinTLSChoices,
     CloudflareLBSteeringChoices,
+    CloudflareMinTLSChoices,
     CloudflareMonitorTypeChoices,
     CloudflareRecordTypeChoices,
     CloudflareSSLModeChoices,
@@ -33,7 +33,7 @@ from .models import (
 class CloudflareTunnelFilterSet(NetBoxModelFilterSet):
     class Meta:
         model = CloudflareTunnel
-        fields = ["id", "name", "account", "tunnel_id"]
+        fields = ("id", "name", "account", "tunnel_id")
 
     def search(self, queryset, name, value):
         return queryset.filter(Q(name__icontains=value) | Q(account__icontains=value) | Q(tunnel_id__icontains=value))
@@ -46,7 +46,7 @@ class CloudflareIngressFilterSet(NetBoxModelFilterSet):
 
     class Meta:
         model = CloudflareIngress
-        fields = ["id", "hostname", "path", "service", "order"]
+        fields = ("id", "hostname", "path", "service", "order")
 
     def search(self, queryset, name, value):
         return queryset.filter(Q(hostname__icontains=value) | Q(service__icontains=value))
@@ -63,7 +63,7 @@ class CloudflareRecordFilterSet(NetBoxModelFilterSet):
 
     class Meta:
         model = CloudflareRecord
-        fields = ["id", "name", "content", "priority", "proxied", "ttl", "ddns_enabled", "ddns_source", "unmanaged"]
+        fields = ("id", "name", "content", "priority", "proxied", "ttl", "ddns_enabled", "ddns_source", "unmanaged")
 
     def search(self, queryset, name, value):
         return queryset.filter(Q(name__icontains=value) | Q(content__icontains=value) | Q(zone__name__icontains=value))
@@ -81,7 +81,7 @@ class CloudflareWAFRuleFilterSet(NetBoxModelFilterSet):
 
     class Meta:
         model = CloudflareWAFRule
-        fields = ["id", "description", "order", "enabled"]
+        fields = ("id", "description", "order", "enabled")
 
     def search(self, queryset, name, value):
         return queryset.filter(
@@ -99,7 +99,7 @@ class CloudflareZoneSettingsFilterSet(NetBoxModelFilterSet):
 
     class Meta:
         model = CloudflareZoneSettings
-        fields = ["id", "bot_fight_mode", "dnssec", "tls_1_3", "always_use_https", "email_obfuscation"]
+        fields = ("id", "bot_fight_mode", "dnssec", "tls_1_3", "always_use_https", "email_obfuscation")
 
     def search(self, queryset, name, value):
         return queryset.filter(zone__name__icontains=value)
@@ -110,7 +110,7 @@ class CloudflareMonitorFilterSet(NetBoxModelFilterSet):
 
     class Meta:
         model = CloudflareMonitor
-        fields = ["id", "name", "account", "path", "probe_zone", "interval", "retries"]
+        fields = ("id", "name", "account", "path", "probe_zone", "interval", "retries")
 
     def search(self, queryset, name, value):
         return queryset.filter(
@@ -125,7 +125,7 @@ class CloudflareLBPoolFilterSet(NetBoxModelFilterSet):
 
     class Meta:
         model = CloudflareLBPool
-        fields = ["id", "name", "account", "enabled", "minimum_origins"]
+        fields = ("id", "name", "account", "enabled", "minimum_origins")
 
     def search(self, queryset, name, value):
         return queryset.filter(Q(name__icontains=value) | Q(description__icontains=value))
@@ -138,7 +138,7 @@ class CloudflareLBOriginFilterSet(NetBoxModelFilterSet):
 
     class Meta:
         model = CloudflareLBOrigin
-        fields = ["id", "name", "address", "enabled"]
+        fields = ("id", "name", "address", "enabled")
 
     def search(self, queryset, name, value):
         return queryset.filter(Q(name__icontains=value) | Q(address__icontains=value) | Q(pool__name__icontains=value))
@@ -164,7 +164,7 @@ class CloudflareLoadBalancerFilterSet(NetBoxModelFilterSet):
 
     class Meta:
         model = CloudflareLoadBalancer
-        fields = ["id", "name", "proxied", "enabled"]
+        fields = ("id", "name", "proxied", "enabled")
 
     def search(self, queryset, name, value):
         return queryset.filter(
@@ -184,7 +184,7 @@ class CloudflareLBDefaultPoolFilterSet(NetBoxModelFilterSet):
 
     class Meta:
         model = CloudflareLBDefaultPool
-        fields = ["id", "order"]
+        fields = ("id", "order")
 
     def search(self, queryset, name, value):
         return queryset.filter(Q(load_balancer__name__icontains=value) | Q(pool__name__icontains=value))

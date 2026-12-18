@@ -7,6 +7,7 @@ passes on create; one WAF rule references a netbox_pf.Alias via ip_alias; ingres
 distinct orders so the (tunnel, order) constraint never trips inside the create batch."""
 
 from decimal import Decimal
+from typing import Any, ClassVar
 
 from utilities.testing import APIViewTestCases
 
@@ -44,8 +45,8 @@ _CRUD = (
 
 class CloudflareTunnelAPITest(*_CRUD):
     model = CloudflareTunnel
-    brief_fields = ["account", "display", "id", "name", "tunnel_id", "url"]
-    bulk_update_data = {"account": "bulk-acct"}
+    brief_fields: ClassVar[Any] = ["account", "display", "id", "name", "tunnel_id", "url"]
+    bulk_update_data: ClassVar[Any] = {"account": "bulk-acct"}
 
     @classmethod
     def setUpTestData(cls):
@@ -65,8 +66,8 @@ class CloudflareTunnelAPITest(*_CRUD):
 
 class CloudflareIngressAPITest(*_CRUD):
     model = CloudflareIngress
-    brief_fields = ["display", "hostname", "id", "order", "service", "tunnel", "url"]
-    bulk_update_data = {"path": "/v2"}
+    brief_fields: ClassVar[Any] = ["display", "hostname", "id", "order", "service", "tunnel", "url"]
+    bulk_update_data: ClassVar[Any] = {"path": "/v2"}
 
     @classmethod
     def setUpTestData(cls):
@@ -87,8 +88,8 @@ class CloudflareIngressAPITest(*_CRUD):
 
 class CloudflareRecordAPITest(*_CRUD):
     model = CloudflareRecord
-    brief_fields = ["display", "id", "name", "type", "url", "zone"]
-    bulk_update_data = {"proxied": False}
+    brief_fields: ClassVar[Any] = ["display", "id", "name", "type", "url", "zone"]
+    bulk_update_data: ClassVar[Any] = {"proxied": False}
 
     @classmethod
     def setUpTestData(cls):
@@ -117,8 +118,8 @@ class CloudflareRecordAPITest(*_CRUD):
 
 class CloudflareWAFRuleAPITest(*_CRUD):
     model = CloudflareWAFRule
-    brief_fields = ["action", "description", "display", "id", "order", "phase", "url"]
-    bulk_update_data = {"enabled": False}
+    brief_fields: ClassVar[Any] = ["action", "description", "display", "id", "order", "phase", "url"]
+    bulk_update_data: ClassVar[Any] = {"enabled": False}
 
     @classmethod
     def setUpTestData(cls):
@@ -184,8 +185,8 @@ class CloudflareWAFRuleAPITest(*_CRUD):
 
 class CloudflareZoneSettingsAPITest(*_CRUD):
     model = CloudflareZoneSettings
-    brief_fields = ["bot_fight_mode", "display", "id", "ssl_mode", "url", "zone"]
-    bulk_update_data = {"bot_fight_mode": False, "ssl_mode": "full"}
+    brief_fields: ClassVar[Any] = ["bot_fight_mode", "display", "id", "ssl_mode", "url", "zone"]
+    bulk_update_data: ClassVar[Any] = {"bot_fight_mode": False, "ssl_mode": "full"}
 
     @classmethod
     def setUpTestData(cls):
@@ -211,8 +212,8 @@ class CloudflareZoneSettingsAPITest(*_CRUD):
 
 class CloudflareMonitorAPITest(*_CRUD):
     model = CloudflareMonitor
-    brief_fields = ["display", "id", "name", "type", "url"]
-    bulk_update_data = {"retries": 3}
+    brief_fields: ClassVar[Any] = ["display", "id", "name", "type", "url"]
+    bulk_update_data: ClassVar[Any] = {"retries": 3}
 
     @classmethod
     def setUpTestData(cls):
@@ -247,8 +248,8 @@ class CloudflareMonitorAPITest(*_CRUD):
 
 class CloudflareLBPoolAPITest(*_CRUD):
     model = CloudflareLBPool
-    brief_fields = ["display", "enabled", "id", "name", "url"]
-    bulk_update_data = {"enabled": False}
+    brief_fields: ClassVar[Any] = ["display", "enabled", "id", "name", "url"]
+    bulk_update_data: ClassVar[Any] = {"enabled": False}
 
     @classmethod
     def setUpTestData(cls):
@@ -264,8 +265,8 @@ class CloudflareLBPoolAPITest(*_CRUD):
 
 class CloudflareLBOriginAPITest(*_CRUD):
     model = CloudflareLBOrigin
-    brief_fields = ["address", "display", "id", "name", "pool", "url"]
-    bulk_update_data = {"enabled": False}
+    brief_fields: ClassVar[Any] = ["address", "display", "id", "name", "pool", "url"]
+    bulk_update_data: ClassVar[Any] = {"enabled": False}
 
     @classmethod
     def setUpTestData(cls):
@@ -292,8 +293,8 @@ class CloudflareLBOriginAPITest(*_CRUD):
 
 class CloudflareLoadBalancerAPITest(*_CRUD):
     model = CloudflareLoadBalancer
-    brief_fields = ["display", "enabled", "id", "name", "url", "zone"]
-    bulk_update_data = {"session_affinity": "cookie"}
+    brief_fields: ClassVar[Any] = ["display", "enabled", "id", "name", "url", "zone"]
+    bulk_update_data: ClassVar[Any] = {"session_affinity": "cookie"}
 
     @classmethod
     def setUpTestData(cls):
@@ -311,8 +312,8 @@ class CloudflareLoadBalancerAPITest(*_CRUD):
 
 class CloudflareLBDefaultPoolAPITest(*_CRUD):
     model = CloudflareLBDefaultPool
-    brief_fields = ["display", "id", "load_balancer", "order", "pool", "url"]
-    bulk_update_data = {"order": 50}
+    brief_fields: ClassVar[Any] = ["display", "id", "load_balancer", "order", "pool", "url"]
+    bulk_update_data: ClassVar[Any] = {"order": 50}
 
     @classmethod
     def setUpTestData(cls):
