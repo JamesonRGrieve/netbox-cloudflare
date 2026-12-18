@@ -3,7 +3,7 @@
     "python_test_type_errors": 729,
     "python_type_completeness": 8.5532,
     "python_dead_code": 0,
-    "ruff_findings": 98,
+    "ruff_findings": 97,
     "suppressions": 0,
     "todo_unlinked": 0,
     "dry_todo": 0,
