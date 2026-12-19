@@ -15,6 +15,9 @@ from .models import (
     CloudflareZoneSettings,
 )
 
+# An empty list shows the table's dash, like a missing value.
+NO_ITEMS = (None, "", list[str]())
+
 
 class CloudflareTunnelTable(NetBoxTable):
     name = tables.Column(linkify=True)
@@ -139,7 +142,7 @@ class CloudflareZoneSettingsTable(NetBoxTable):
     always_use_https = columns.BooleanColumn()
     email_obfuscation = columns.BooleanColumn()
     tags = columns.TagColumn(url_name="plugins:netbox_cloudflare:cloudflarezonesettings_list")
-    cipher_suites = columns.ArrayColumn()
+    cipher_suites = columns.ArrayColumn(empty_values=NO_ITEMS)
 
     class Meta(NetBoxTable.Meta):
         model = CloudflareZoneSettings
