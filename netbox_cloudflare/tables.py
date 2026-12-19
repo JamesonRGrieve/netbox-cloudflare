@@ -139,6 +139,7 @@ class CloudflareZoneSettingsTable(NetBoxTable):
     always_use_https = columns.BooleanColumn()
     email_obfuscation = columns.BooleanColumn()
     tags = columns.TagColumn(url_name="plugins:netbox_cloudflare:cloudflarezonesettings_list")
+    cipher_suites = columns.ArrayColumn()
 
     class Meta(NetBoxTable.Meta):
         model = CloudflareZoneSettings
