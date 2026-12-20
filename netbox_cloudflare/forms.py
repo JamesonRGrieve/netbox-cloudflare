@@ -40,7 +40,7 @@ from .models import (
 
 
 class CloudflareTunnelForm(NetBoxModelForm):
-    fieldsets = (FieldSet("name", "account", "tunnel_id", "comment", name="Tunnel"),)
+    fieldsets: tuple[FieldSet, ...] = (FieldSet("name", "account", "tunnel_id", "comment", name="Tunnel"),)
 
     class Meta:
         model = CloudflareTunnel
@@ -56,7 +56,7 @@ class CloudflareTunnelFilterForm(NetBoxModelFilterSetForm):
 class CloudflareIngressForm(NetBoxModelForm):
     tunnel: DynamicModelChoiceField = DynamicModelChoiceField(queryset=CloudflareTunnel.objects.all())
 
-    fieldsets = (
+    fieldsets: tuple[FieldSet, ...] = (
         FieldSet("tunnel", "order", name="Tunnel"),
         FieldSet("hostname", "path", "service", "origin_request", name="Match"),
     )
@@ -78,7 +78,7 @@ class CloudflareRecordForm(NetBoxModelForm):
     zone: DynamicModelChoiceField = DynamicModelChoiceField(queryset=Zone.objects.all())
     tunnel: DynamicModelChoiceField = DynamicModelChoiceField(queryset=CloudflareTunnel.objects.all(), required=False)
 
-    fieldsets = (
+    fieldsets: tuple[FieldSet, ...] = (
         FieldSet("zone", "name", "type", name="Record"),
         FieldSet("content", "priority", "tunnel", name="Static / Tunnel target"),
         FieldSet("ddns_enabled", "ddns_source", name="DDNS"),
@@ -125,7 +125,7 @@ class CloudflareWAFRuleForm(NetBoxModelForm):
     )
     ip_alias: DynamicModelChoiceField = DynamicModelChoiceField(queryset=Alias.objects.all(), required=False)
 
-    fieldsets = (
+    fieldsets: tuple[FieldSet, ...] = (
         FieldSet("zones", "phase", "order", "enabled", name="Rule"),
         FieldSet("description", "expression", "action", name="Match"),
         FieldSet("ratelimit_threshold", "ratelimit_period", name="Rate limit"),
@@ -170,7 +170,7 @@ class CloudflareZoneSettingsForm(NetBoxModelForm):
         choices=CloudflareCipherChoices, required=False
     )
 
-    fieldsets = (
+    fieldsets: tuple[FieldSet, ...] = (
         FieldSet("zone", "bot_fight_mode", "ssl_mode", "dnssec", name="Zone Settings"),
         FieldSet("min_tls_version", "tls_1_3", "cipher_suites", "always_use_https", name="Edge TLS"),
         FieldSet(
@@ -219,7 +219,7 @@ class CloudflareZoneSettingsFilterForm(NetBoxModelFilterSetForm):
 
 
 class CloudflareMonitorForm(NetBoxModelForm):
-    fieldsets = (
+    fieldsets: tuple[FieldSet, ...] = (
         FieldSet("name", "account", "type", "description", name="Monitor"),
         FieldSet(
             "method",
@@ -277,7 +277,7 @@ class CloudflareMonitorFilterForm(NetBoxModelFilterSetForm):
 class CloudflareLBPoolForm(NetBoxModelForm):
     monitor: DynamicModelChoiceField = DynamicModelChoiceField(queryset=CloudflareMonitor.objects.all(), required=False)
 
-    fieldsets = (
+    fieldsets: tuple[FieldSet, ...] = (
         FieldSet("name", "account", "description", name="Pool"),
         FieldSet("monitor", "enabled", "minimum_origins", "notification_email", name="Health"),
     )
@@ -309,7 +309,7 @@ class CloudflareLBPoolFilterForm(NetBoxModelFilterSetForm):
 class CloudflareLBOriginForm(NetBoxModelForm):
     pool: DynamicModelChoiceField = DynamicModelChoiceField(queryset=CloudflareLBPool.objects.all())
 
-    fieldsets = (
+    fieldsets: tuple[FieldSet, ...] = (
         FieldSet("pool", "name", "address", name="Origin"),
         FieldSet("enabled", "weight", "header", name="Behaviour"),
     )
@@ -334,7 +334,7 @@ class CloudflareLoadBalancerForm(NetBoxModelForm):
         queryset=CloudflareLBPool.objects.all(), required=False
     )
 
-    fieldsets = (
+    fieldsets: tuple[FieldSet, ...] = (
         FieldSet("zone", "name", "description", name="Load balancer"),
         FieldSet("steering_policy", "session_affinity", "fallback_pool", name="Steering"),
         FieldSet("proxied", "enabled", "ttl", name="Edge"),
@@ -375,7 +375,7 @@ class CloudflareLBDefaultPoolForm(NetBoxModelForm):
     load_balancer: DynamicModelChoiceField = DynamicModelChoiceField(queryset=CloudflareLoadBalancer.objects.all())
     pool: DynamicModelChoiceField = DynamicModelChoiceField(queryset=CloudflareLBPool.objects.all())
 
-    fieldsets = (FieldSet("load_balancer", "pool", "order", name="Failover priority"),)
+    fieldsets: tuple[FieldSet, ...] = (FieldSet("load_balancer", "pool", "order", name="Failover priority"),)
 
     class Meta:
         model = CloudflareLBDefaultPool

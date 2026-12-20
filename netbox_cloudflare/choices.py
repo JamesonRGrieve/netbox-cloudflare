@@ -3,6 +3,9 @@
 ``cloudflare/cloudflare`` terraform provider applies (record ``type``, ruleset ``phase``,
 rule ``action``) so the tofu module reads them back verbatim."""
 
+from __future__ import annotations
+
+from collections.abc import Sequence
 from typing import Any, ClassVar
 
 from utilities.choices import ChoiceSet
@@ -18,7 +21,7 @@ class CloudflareRecordTypeChoices(ChoiceSet):
     MX = "MX"
     SRV = "SRV"
     CAA = "CAA"
-    CHOICES = (
+    CHOICES: ClassVar[Sequence[tuple[str, str, str]]] = (
         (A, "A", "blue"),
         (AAAA, "AAAA", "indigo"),
         (CNAME, "CNAME", "cyan"),
@@ -36,7 +39,7 @@ class CloudflareMinTLSChoices(ChoiceSet):
     TLS_1_1 = "1.1"
     TLS_1_2 = "1.2"
     TLS_1_3 = "1.3"
-    CHOICES = (
+    CHOICES: ClassVar[Sequence[tuple[str, str, str]]] = (
         (TLS_1_0, "TLS 1.0", "red"),
         (TLS_1_1, "TLS 1.1", "orange"),
         (TLS_1_2, "TLS 1.2", "green"),
@@ -49,7 +52,7 @@ class CloudflareOnOffChoices(ChoiceSet):
 
     ON = "on"
     OFF = "off"
-    CHOICES = ((ON, "On", "green"), (OFF, "Off", "red"))
+    CHOICES: ClassVar[Sequence[tuple[str, str, str]]] = ((ON, "On", "green"), (OFF, "Off", "red"))
 
 
 class CloudflareCipherChoices(ChoiceSet):
@@ -93,7 +96,7 @@ class CloudflareSSLModeChoices(ChoiceSet):
     FLEXIBLE = "flexible"
     FULL = "full"
     STRICT = "strict"
-    CHOICES = (
+    CHOICES: ClassVar[Sequence[tuple[str, str, str]]] = (
         (OFF, "Off", "red"),
         (FLEXIBLE, "Flexible", "orange"),
         (FULL, "Full", "blue"),
@@ -107,7 +110,7 @@ class CloudflareWAFPhaseChoices(ChoiceSet):
     CUSTOM = "http_request_firewall_custom"
     RATELIMIT = "http_ratelimit"
     MANAGED = "http_request_firewall_managed"
-    CHOICES = (
+    CHOICES: ClassVar[Sequence[tuple[str, str, str]]] = (
         (CUSTOM, "Custom firewall (http_request_firewall_custom)", "blue"),
         (RATELIMIT, "Rate limit (http_ratelimit)", "orange"),
         (MANAGED, "Managed firewall (http_request_firewall_managed)", "purple"),
@@ -124,7 +127,7 @@ class CloudflareWAFActionChoices(ChoiceSet):
     SKIP = "skip"
     LOG = "log"
     ALLOW = "allow"
-    CHOICES = (
+    CHOICES: ClassVar[Sequence[tuple[str, str, str]]] = (
         (BLOCK, "Block", "red"),
         (CHALLENGE, "Challenge", "orange"),
         (JS_CHALLENGE, "JS challenge", "yellow"),
@@ -144,7 +147,7 @@ class CloudflareMonitorTypeChoices(ChoiceSet):
     UDP_ICMP = "udp_icmp"
     ICMP_PING = "icmp_ping"
     SMTP = "smtp"
-    CHOICES = (
+    CHOICES: ClassVar[Sequence[tuple[str, str, str]]] = (
         (HTTPS, "HTTPS", "green"),
         (HTTP, "HTTP", "blue"),
         (TCP, "TCP", "cyan"),
@@ -160,7 +163,11 @@ class CloudflareMonitorMethodChoices(ChoiceSet):
     GET = "GET"
     HEAD = "HEAD"
     POST = "POST"
-    CHOICES = ((GET, "GET", "blue"), (HEAD, "HEAD", "gray"), (POST, "POST", "orange"))
+    CHOICES: ClassVar[Sequence[tuple[str, str, str]]] = (
+        (GET, "GET", "blue"),
+        (HEAD, "HEAD", "gray"),
+        (POST, "POST", "orange"),
+    )
 
 
 class CloudflareLBSteeringChoices(ChoiceSet):
@@ -176,7 +183,7 @@ class CloudflareLBSteeringChoices(ChoiceSet):
     DYNAMIC_LATENCY = "dynamic_latency"
     PROXIMITY = "proximity"
     LEAST_OUTSTANDING_REQUESTS = "least_outstanding_requests"
-    CHOICES = (
+    CHOICES: ClassVar[Sequence[tuple[str, str, str]]] = (
         (OFF, "Off (ordered failover)", "green"),
         (GEO, "Geo", "blue"),
         (RANDOM, "Random", "gray"),
@@ -193,7 +200,7 @@ class CloudflareLBSessionAffinityChoices(ChoiceSet):
     COOKIE = "cookie"
     IP_COOKIE = "ip_cookie"
     HEADER = "header"
-    CHOICES = (
+    CHOICES: ClassVar[Sequence[tuple[str, str, str]]] = (
         (NONE, "None", "gray"),
         (COOKIE, "Cookie", "blue"),
         (IP_COOKIE, "IP + cookie", "cyan"),
