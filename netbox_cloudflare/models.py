@@ -310,6 +310,8 @@ class CloudflareWAFRuleZone(NetBoxModel):
         on_delete=models.CASCADE,
         related_name="waf_rule_assignments",
     )
+
+    zone_id: int
     enabled = models.BooleanField(
         null=True,
         blank=True,

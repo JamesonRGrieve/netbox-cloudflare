@@ -1,11 +1,25 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-from django.urls import path
+from __future__ import annotations
+
+from typing import Any
+
+from django.db.models import Model
+from django.urls import URLPattern, path
 from netbox.views.generic import ObjectChangeLogView, ObjectJournalView
 
 from . import models, views
 
 
-def _crud(slug, name, model, view, list_view, edit_view, delete_view, bulk_delete_view):
+def _crud(
+    slug: str,
+    name: str,
+    model: type[Model],
+    view: Any,
+    list_view: Any,
+    edit_view: Any,
+    delete_view: Any,
+    bulk_delete_view: Any,
+) -> list[URLPattern]:
     """Standard NetBox object URL set (list/add/bulk-delete/detail/edit/delete/changelog/journal)."""
     return [
         path(f"{slug}/", list_view.as_view(), name=f"{name}_list"),
