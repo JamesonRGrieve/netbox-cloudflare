@@ -1,4 +1,8 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
+from __future__ import annotations
+
+from typing import Any
+
 from netbox.api.serializers import NetBoxModelSerializer
 from netbox_dns.api.serializers import ZoneSerializer
 from netbox_pf.api.serializers import AliasSerializer
@@ -94,7 +98,7 @@ class CloudflareRecordSerializer(NetBoxModelSerializer):
         brief_fields = ("id", "url", "display", "zone", "name", "type")
 
 
-def _zone_enabled_map(assignments):
+def _zone_enabled_map(assignments: list[dict[str, Any]]) -> dict[Any, Any]:
     """Validated nested assignments -> {zone: enabled}, the shape set_zone_assignments takes."""
     return {a["zone"]: a.get("enabled") for a in assignments}
 
@@ -116,14 +120,14 @@ class CloudflareWAFRuleSerializer(NetBoxModelSerializer):
     zone_assignments = CloudflareWAFRuleZoneSerializer(many=True, required=False)
     ip_alias = AliasSerializer(nested=True, required=False, allow_null=True)
 
-    def create(self, validated_data):
+    def create(self, validated_data: dict[str, Any]) -> CloudflareWAFRule:
         assignments = validated_data.pop("zone_assignments", None)
         instance = super().create(validated_data)
         if assignments is not None:
             instance.set_zone_assignments(_zone_enabled_map(assignments))
         return instance
 
-    def update(self, instance, validated_data):
+    def update(self, instance: CloudflareWAFRule, validated_data: dict[str, Any]) -> CloudflareWAFRule:
         assignments = validated_data.pop("zone_assignments", None)
         instance = super().update(instance, validated_data)
         if assignments is not None:

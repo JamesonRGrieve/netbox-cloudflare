@@ -22,7 +22,9 @@ router, power, or ISP), unlike any load balancer running *at* that origin:
   standby.
 """
 
-from typing import ClassVar
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, ClassVar
 
 from django.contrib.postgres.fields import ArrayField
 from django.core.exceptions import ValidationError
@@ -43,6 +45,9 @@ from .choices import (
     CloudflareWAFActionChoices,
     CloudflareWAFPhaseChoices,
 )
+
+if TYPE_CHECKING:
+    from netbox_dns.models import Zone
 
 
 class CloudflareTunnel(NetBoxModel):
@@ -267,7 +272,7 @@ class CloudflareWAFRule(NetBoxModel):
     def get_action_color(self):
         return CloudflareWAFActionChoices.colors.get(self.action)
 
-    def set_zone_assignments(self, desired):
+    def set_zone_assignments(self, desired: dict[Zone, bool | None]) -> None:
         """Reconcile this rule's zone assignments to ``desired`` ({Zone: enabled-or-None}).
         Existing rows are kept (stable ids + changelog), changed ``enabled`` values updated,
         missing zones added and unlisted ones removed."""

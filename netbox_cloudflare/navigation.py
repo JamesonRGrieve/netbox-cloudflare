@@ -1,8 +1,10 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
+from __future__ import annotations
+
 from netbox.plugins import PluginMenu, PluginMenuButton, PluginMenuItem
 
 
-def _item(name, label):
+def _item(name: str, label: str) -> PluginMenuItem:
     return PluginMenuItem(
         link=f"plugins:netbox_cloudflare:{name}_list",
         link_text=label,
