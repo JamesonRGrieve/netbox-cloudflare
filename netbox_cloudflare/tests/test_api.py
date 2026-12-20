@@ -49,7 +49,7 @@ class CloudflareTunnelAPITest(*_CRUD):
     bulk_update_data: ClassVar[Any] = {"account": "bulk-acct"}
 
     @classmethod
-    def setUpTestData(cls):
+    def setUpTestData(cls) -> None:
         CloudflareTunnel.objects.bulk_create(
             [
                 CloudflareTunnel(name="ex0", account="a", tunnel_id="u0"),
@@ -70,7 +70,7 @@ class CloudflareIngressAPITest(*_CRUD):
     bulk_update_data: ClassVar[Any] = {"path": "/v2"}
 
     @classmethod
-    def setUpTestData(cls):
+    def setUpTestData(cls) -> None:
         tunnel = CloudflareTunnel.objects.create(name="t", account="a", tunnel_id="u")
         CloudflareIngress.objects.bulk_create(
             [
@@ -92,7 +92,7 @@ class CloudflareRecordAPITest(*_CRUD):
     bulk_update_data: ClassVar[Any] = {"proxied": False}
 
     @classmethod
-    def setUpTestData(cls):
+    def setUpTestData(cls) -> None:
         zone = make_zone("api.example")
         tunnel = CloudflareTunnel.objects.create(name="t", account="a", tunnel_id="u")
         CloudflareRecord.objects.bulk_create(
@@ -122,7 +122,7 @@ class CloudflareWAFRuleAPITest(*_CRUD):
     bulk_update_data: ClassVar[Any] = {"enabled": False}
 
     @classmethod
-    def setUpTestData(cls):
+    def setUpTestData(cls) -> None:
         cls.zone = make_zone("waf-api.example")
         cls.zone2 = make_zone("waf-api2.example")
         cls.alias = make_alias("exempt", "198.51.100.0/24")
@@ -152,7 +152,7 @@ class CloudflareWAFRuleAPITest(*_CRUD):
             },
         ]
 
-    def test_create_writes_zone_assignments(self):
+    def test_create_writes_zone_assignments(self) -> None:
         self.add_permissions("netbox_cloudflare.add_cloudflarewafrule")
         payload = {
             "expression": "(ip.src in $exempt)",
@@ -171,7 +171,7 @@ class CloudflareWAFRuleAPITest(*_CRUD):
             {self.zone.pk: None, self.zone2.pk: False},
         )
 
-    def test_update_reconciles_zone_assignments(self):
+    def test_update_reconciles_zone_assignments(self) -> None:
         self.add_permissions("netbox_cloudflare.change_cloudflarewafrule")
         rule = make_waf_rule([self.zone], expression="r", action="log", order=50)
         payload = {"zone_assignments": [{"zone": self.zone2.pk, "enabled": True}]}
@@ -189,7 +189,7 @@ class CloudflareZoneSettingsAPITest(*_CRUD):
     bulk_update_data: ClassVar[Any] = {"bot_fight_mode": False, "ssl_mode": "full"}
 
     @classmethod
-    def setUpTestData(cls):
+    def setUpTestData(cls) -> None:
         CloudflareZoneSettings.objects.bulk_create(
             [CloudflareZoneSettings(zone=make_zone(f"zs-ex{i}.example")) for i in range(3)]
         )
@@ -216,7 +216,7 @@ class CloudflareMonitorAPITest(*_CRUD):
     bulk_update_data: ClassVar[Any] = {"retries": 3}
 
     @classmethod
-    def setUpTestData(cls):
+    def setUpTestData(cls) -> None:
         for i in range(3):
             make_monitor(f"ex-mon{i}")
         cls.create_data = [
@@ -252,7 +252,7 @@ class CloudflareLBPoolAPITest(*_CRUD):
     bulk_update_data: ClassVar[Any] = {"enabled": False}
 
     @classmethod
-    def setUpTestData(cls):
+    def setUpTestData(cls) -> None:
         monitor = make_monitor("pool-api-mon")
         for i in range(3):
             make_pool(f"ex-pool{i}", monitor=monitor)
@@ -269,7 +269,7 @@ class CloudflareLBOriginAPITest(*_CRUD):
     bulk_update_data: ClassVar[Any] = {"enabled": False}
 
     @classmethod
-    def setUpTestData(cls):
+    def setUpTestData(cls) -> None:
         pool = make_pool("origin-api-pool")
         CloudflareLBOrigin.objects.bulk_create(
             [CloudflareLBOrigin(pool=pool, name=f"ex{i}", address=f"203.0.113.{i + 1}") for i in range(3)]
@@ -297,7 +297,7 @@ class CloudflareLoadBalancerAPITest(*_CRUD):
     bulk_update_data: ClassVar[Any] = {"session_affinity": "cookie"}
 
     @classmethod
-    def setUpTestData(cls):
+    def setUpTestData(cls) -> None:
         zone = make_zone("tolleytire.com")
         pool = make_pool("lb-api-pool")
         CloudflareLoadBalancer.objects.bulk_create(
@@ -316,7 +316,7 @@ class CloudflareLBDefaultPoolAPITest(*_CRUD):
     bulk_update_data: ClassVar[Any] = {"order": 50}
 
     @classmethod
-    def setUpTestData(cls):
+    def setUpTestData(cls) -> None:
         zone = make_zone("dp.example")
         # One existing row per load balancer: the bulk update sets every row to the same order,
         # which (lb, order) uniqueness only allows when no two rows share a load balancer.
