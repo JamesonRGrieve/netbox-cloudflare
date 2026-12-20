@@ -47,6 +47,7 @@ from .choices import (
 )
 
 if TYPE_CHECKING:
+    from django.db.models.manager import RelatedManager
     from netbox_dns.models import Zone
 
 
@@ -160,6 +161,8 @@ class CloudflareRecord(NetBoxModel):
         related_name="records",
         help_text="When set, this record is a CNAME to <tunnel_id>.cfargotunnel.com.",
     )
+
+    tunnel_id: int | None
     unmanaged = models.BooleanField(
         default=False,
         help_text="Documented in NetBox but NOT pushed to Cloudflare by the tofu apply — its "
@@ -254,6 +257,8 @@ class CloudflareWAFRule(NetBoxModel):
         help_text="Named pf alias (IPs/networks) this rule matches — synced to Cloudflare as an "
         "account IP list referenced by $<alias name> in the rule expression.",
     )
+
+    zone_assignments: RelatedManager[CloudflareWAFRuleZone]
 
     class Meta:
         ordering: ClassVar[list[str]] = ["order"]
