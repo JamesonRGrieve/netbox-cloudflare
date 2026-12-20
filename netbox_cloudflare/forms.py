@@ -1,4 +1,9 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
+
+from __future__ import annotations
+
+from typing import ClassVar
+
 from django import forms
 from netbox.forms import NetBoxModelFilterSetForm, NetBoxModelForm
 from netbox_dns.models import Zone
@@ -39,17 +44,17 @@ class CloudflareTunnelForm(NetBoxModelForm):
 
     class Meta:
         model = CloudflareTunnel
-        fields = ("name", "account", "tunnel_id", "comment", "tags")
+        fields: ClassVar[tuple[str, ...]] = ("name", "account", "tunnel_id", "comment", "tags")
 
 
 class CloudflareTunnelFilterForm(NetBoxModelFilterSetForm):
     model = CloudflareTunnel
-    account = forms.CharField(required=False)
-    tag = TagFilterField(CloudflareTunnel)
+    account: forms.CharField = forms.CharField(required=False)
+    tag: TagFilterField = TagFilterField(CloudflareTunnel)
 
 
 class CloudflareIngressForm(NetBoxModelForm):
-    tunnel = DynamicModelChoiceField(queryset=CloudflareTunnel.objects.all())
+    tunnel: DynamicModelChoiceField = DynamicModelChoiceField(queryset=CloudflareTunnel.objects.all())
 
     fieldsets = (
         FieldSet("tunnel", "order", name="Tunnel"),
@@ -58,18 +63,20 @@ class CloudflareIngressForm(NetBoxModelForm):
 
     class Meta:
         model = CloudflareIngress
-        fields = ("tunnel", "hostname", "path", "service", "order", "origin_request", "tags")
+        fields: ClassVar[tuple[str, ...]] = ("tunnel", "hostname", "path", "service", "order", "origin_request", "tags")
 
 
 class CloudflareIngressFilterForm(NetBoxModelFilterSetForm):
     model = CloudflareIngress
-    tunnel_id = DynamicModelMultipleChoiceField(queryset=CloudflareTunnel.objects.all(), required=False, label="Tunnel")
-    tag = TagFilterField(CloudflareIngress)
+    tunnel_id: DynamicModelMultipleChoiceField = DynamicModelMultipleChoiceField(
+        queryset=CloudflareTunnel.objects.all(), required=False, label="Tunnel"
+    )
+    tag: TagFilterField = TagFilterField(CloudflareIngress)
 
 
 class CloudflareRecordForm(NetBoxModelForm):
-    zone = DynamicModelChoiceField(queryset=Zone.objects.all())
-    tunnel = DynamicModelChoiceField(queryset=CloudflareTunnel.objects.all(), required=False)
+    zone: DynamicModelChoiceField = DynamicModelChoiceField(queryset=Zone.objects.all())
+    tunnel: DynamicModelChoiceField = DynamicModelChoiceField(queryset=CloudflareTunnel.objects.all(), required=False)
 
     fieldsets = (
         FieldSet("zone", "name", "type", name="Record"),
@@ -81,7 +88,7 @@ class CloudflareRecordForm(NetBoxModelForm):
 
     class Meta:
         model = CloudflareRecord
-        fields = (
+        fields: ClassVar[tuple[str, ...]] = (
             "zone",
             "name",
             "type",
@@ -99,18 +106,24 @@ class CloudflareRecordForm(NetBoxModelForm):
 
 class CloudflareRecordFilterForm(NetBoxModelFilterSetForm):
     model = CloudflareRecord
-    zone_id = DynamicModelMultipleChoiceField(queryset=Zone.objects.all(), required=False, label="Zone")
-    tunnel_id = DynamicModelMultipleChoiceField(queryset=CloudflareTunnel.objects.all(), required=False, label="Tunnel")
-    type = forms.MultipleChoiceField(choices=CloudflareRecordTypeChoices, required=False)
-    proxied = forms.NullBooleanField(required=False)
-    ddns_enabled = forms.NullBooleanField(required=False)
-    unmanaged = forms.NullBooleanField(required=False)
-    tag = TagFilterField(CloudflareRecord)
+    zone_id: DynamicModelMultipleChoiceField = DynamicModelMultipleChoiceField(
+        queryset=Zone.objects.all(), required=False, label="Zone"
+    )
+    tunnel_id: DynamicModelMultipleChoiceField = DynamicModelMultipleChoiceField(
+        queryset=CloudflareTunnel.objects.all(), required=False, label="Tunnel"
+    )
+    type: forms.MultipleChoiceField = forms.MultipleChoiceField(choices=CloudflareRecordTypeChoices, required=False)
+    proxied: forms.NullBooleanField = forms.NullBooleanField(required=False)
+    ddns_enabled: forms.NullBooleanField = forms.NullBooleanField(required=False)
+    unmanaged: forms.NullBooleanField = forms.NullBooleanField(required=False)
+    tag: TagFilterField = TagFilterField(CloudflareRecord)
 
 
 class CloudflareWAFRuleForm(NetBoxModelForm):
-    zones = DynamicModelMultipleChoiceField(queryset=Zone.objects.all(), required=False)
-    ip_alias = DynamicModelChoiceField(queryset=Alias.objects.all(), required=False)
+    zones: DynamicModelMultipleChoiceField = DynamicModelMultipleChoiceField(
+        queryset=Zone.objects.all(), required=False
+    )
+    ip_alias: DynamicModelChoiceField = DynamicModelChoiceField(queryset=Alias.objects.all(), required=False)
 
     fieldsets = (
         FieldSet("zones", "phase", "order", "enabled", name="Rule"),
@@ -121,7 +134,7 @@ class CloudflareWAFRuleForm(NetBoxModelForm):
 
     class Meta:
         model = CloudflareWAFRule
-        fields = (
+        fields: ClassVar[tuple[str, ...]] = (
             "zones",
             "phase",
             "description",
@@ -138,18 +151,24 @@ class CloudflareWAFRuleForm(NetBoxModelForm):
 
 class CloudflareWAFRuleFilterForm(NetBoxModelFilterSetForm):
     model = CloudflareWAFRule
-    zone_id = DynamicModelMultipleChoiceField(queryset=Zone.objects.all(), required=False, label="Zone")
-    ip_alias_id = DynamicModelMultipleChoiceField(queryset=Alias.objects.all(), required=False, label="IP alias")
-    phase = forms.MultipleChoiceField(choices=CloudflareWAFPhaseChoices, required=False)
-    action = forms.MultipleChoiceField(choices=CloudflareWAFActionChoices, required=False)
-    enabled = forms.NullBooleanField(required=False)
-    tag = TagFilterField(CloudflareWAFRule)
+    zone_id: DynamicModelMultipleChoiceField = DynamicModelMultipleChoiceField(
+        queryset=Zone.objects.all(), required=False, label="Zone"
+    )
+    ip_alias_id: DynamicModelMultipleChoiceField = DynamicModelMultipleChoiceField(
+        queryset=Alias.objects.all(), required=False, label="IP alias"
+    )
+    phase: forms.MultipleChoiceField = forms.MultipleChoiceField(choices=CloudflareWAFPhaseChoices, required=False)
+    action: forms.MultipleChoiceField = forms.MultipleChoiceField(choices=CloudflareWAFActionChoices, required=False)
+    enabled: forms.NullBooleanField = forms.NullBooleanField(required=False)
+    tag: TagFilterField = TagFilterField(CloudflareWAFRule)
 
 
 class CloudflareZoneSettingsForm(NetBoxModelForm):
-    zone = DynamicModelChoiceField(queryset=Zone.objects.all())
+    zone: DynamicModelChoiceField = DynamicModelChoiceField(queryset=Zone.objects.all())
 
-    cipher_suites = forms.MultipleChoiceField(choices=CloudflareCipherChoices, required=False)
+    cipher_suites: forms.MultipleChoiceField = forms.MultipleChoiceField(
+        choices=CloudflareCipherChoices, required=False
+    )
 
     fieldsets = (
         FieldSet("zone", "bot_fight_mode", "ssl_mode", "dnssec", name="Zone Settings"),
@@ -166,7 +185,7 @@ class CloudflareZoneSettingsForm(NetBoxModelForm):
 
     class Meta:
         model = CloudflareZoneSettings
-        fields = (
+        fields: ClassVar[tuple[str, ...]] = (
             "zone",
             "bot_fight_mode",
             "ssl_mode",
@@ -186,13 +205,17 @@ class CloudflareZoneSettingsForm(NetBoxModelForm):
 
 class CloudflareZoneSettingsFilterForm(NetBoxModelFilterSetForm):
     model = CloudflareZoneSettings
-    zone_id = DynamicModelMultipleChoiceField(queryset=Zone.objects.all(), required=False, label="Zone")
-    bot_fight_mode = forms.NullBooleanField(required=False)
-    ssl_mode = forms.MultipleChoiceField(choices=CloudflareSSLModeChoices, required=False)
-    dnssec = forms.NullBooleanField(required=False)
-    min_tls_version = forms.MultipleChoiceField(choices=CloudflareMinTLSChoices, required=False)
-    email_obfuscation = forms.NullBooleanField(required=False)
-    tag = TagFilterField(CloudflareZoneSettings)
+    zone_id: DynamicModelMultipleChoiceField = DynamicModelMultipleChoiceField(
+        queryset=Zone.objects.all(), required=False, label="Zone"
+    )
+    bot_fight_mode: forms.NullBooleanField = forms.NullBooleanField(required=False)
+    ssl_mode: forms.MultipleChoiceField = forms.MultipleChoiceField(choices=CloudflareSSLModeChoices, required=False)
+    dnssec: forms.NullBooleanField = forms.NullBooleanField(required=False)
+    min_tls_version: forms.MultipleChoiceField = forms.MultipleChoiceField(
+        choices=CloudflareMinTLSChoices, required=False
+    )
+    email_obfuscation: forms.NullBooleanField = forms.NullBooleanField(required=False)
+    tag: TagFilterField = TagFilterField(CloudflareZoneSettings)
 
 
 class CloudflareMonitorForm(NetBoxModelForm):
@@ -221,7 +244,7 @@ class CloudflareMonitorForm(NetBoxModelForm):
 
     class Meta:
         model = CloudflareMonitor
-        fields = (
+        fields: ClassVar[tuple[str, ...]] = (
             "name",
             "account",
             "type",
@@ -246,13 +269,13 @@ class CloudflareMonitorForm(NetBoxModelForm):
 
 class CloudflareMonitorFilterForm(NetBoxModelFilterSetForm):
     model = CloudflareMonitor
-    account = forms.CharField(required=False)
-    type = forms.MultipleChoiceField(choices=CloudflareMonitorTypeChoices, required=False)
-    tag = TagFilterField(CloudflareMonitor)
+    account: forms.CharField = forms.CharField(required=False)
+    type: forms.MultipleChoiceField = forms.MultipleChoiceField(choices=CloudflareMonitorTypeChoices, required=False)
+    tag: TagFilterField = TagFilterField(CloudflareMonitor)
 
 
 class CloudflareLBPoolForm(NetBoxModelForm):
-    monitor = DynamicModelChoiceField(queryset=CloudflareMonitor.objects.all(), required=False)
+    monitor: DynamicModelChoiceField = DynamicModelChoiceField(queryset=CloudflareMonitor.objects.all(), required=False)
 
     fieldsets = (
         FieldSet("name", "account", "description", name="Pool"),
@@ -261,7 +284,7 @@ class CloudflareLBPoolForm(NetBoxModelForm):
 
     class Meta:
         model = CloudflareLBPool
-        fields = (
+        fields: ClassVar[tuple[str, ...]] = (
             "name",
             "account",
             "monitor",
@@ -275,16 +298,16 @@ class CloudflareLBPoolForm(NetBoxModelForm):
 
 class CloudflareLBPoolFilterForm(NetBoxModelFilterSetForm):
     model = CloudflareLBPool
-    monitor_id = DynamicModelMultipleChoiceField(
+    monitor_id: DynamicModelMultipleChoiceField = DynamicModelMultipleChoiceField(
         queryset=CloudflareMonitor.objects.all(), required=False, label="Monitor"
     )
-    account = forms.CharField(required=False)
-    enabled = forms.NullBooleanField(required=False)
-    tag = TagFilterField(CloudflareLBPool)
+    account: forms.CharField = forms.CharField(required=False)
+    enabled: forms.NullBooleanField = forms.NullBooleanField(required=False)
+    tag: TagFilterField = TagFilterField(CloudflareLBPool)
 
 
 class CloudflareLBOriginForm(NetBoxModelForm):
-    pool = DynamicModelChoiceField(queryset=CloudflareLBPool.objects.all())
+    pool: DynamicModelChoiceField = DynamicModelChoiceField(queryset=CloudflareLBPool.objects.all())
 
     fieldsets = (
         FieldSet("pool", "name", "address", name="Origin"),
@@ -293,19 +316,23 @@ class CloudflareLBOriginForm(NetBoxModelForm):
 
     class Meta:
         model = CloudflareLBOrigin
-        fields = ("pool", "name", "address", "enabled", "weight", "header", "tags")
+        fields: ClassVar[tuple[str, ...]] = ("pool", "name", "address", "enabled", "weight", "header", "tags")
 
 
 class CloudflareLBOriginFilterForm(NetBoxModelFilterSetForm):
     model = CloudflareLBOrigin
-    pool_id = DynamicModelMultipleChoiceField(queryset=CloudflareLBPool.objects.all(), required=False, label="Pool")
-    enabled = forms.NullBooleanField(required=False)
-    tag = TagFilterField(CloudflareLBOrigin)
+    pool_id: DynamicModelMultipleChoiceField = DynamicModelMultipleChoiceField(
+        queryset=CloudflareLBPool.objects.all(), required=False, label="Pool"
+    )
+    enabled: forms.NullBooleanField = forms.NullBooleanField(required=False)
+    tag: TagFilterField = TagFilterField(CloudflareLBOrigin)
 
 
 class CloudflareLoadBalancerForm(NetBoxModelForm):
-    zone = DynamicModelChoiceField(queryset=Zone.objects.all())
-    fallback_pool = DynamicModelChoiceField(queryset=CloudflareLBPool.objects.all(), required=False)
+    zone: DynamicModelChoiceField = DynamicModelChoiceField(queryset=Zone.objects.all())
+    fallback_pool: DynamicModelChoiceField = DynamicModelChoiceField(
+        queryset=CloudflareLBPool.objects.all(), required=False
+    )
 
     fieldsets = (
         FieldSet("zone", "name", "description", name="Load balancer"),
@@ -315,7 +342,7 @@ class CloudflareLoadBalancerForm(NetBoxModelForm):
 
     class Meta:
         model = CloudflareLoadBalancer
-        fields = (
+        fields: ClassVar[tuple[str, ...]] = (
             "zone",
             "name",
             "fallback_pool",
@@ -331,30 +358,36 @@ class CloudflareLoadBalancerForm(NetBoxModelForm):
 
 class CloudflareLoadBalancerFilterForm(NetBoxModelFilterSetForm):
     model = CloudflareLoadBalancer
-    zone_id = DynamicModelMultipleChoiceField(queryset=Zone.objects.all(), required=False, label="Zone")
-    pool_id = DynamicModelMultipleChoiceField(
+    zone_id: DynamicModelMultipleChoiceField = DynamicModelMultipleChoiceField(
+        queryset=Zone.objects.all(), required=False, label="Zone"
+    )
+    pool_id: DynamicModelMultipleChoiceField = DynamicModelMultipleChoiceField(
         queryset=CloudflareLBPool.objects.all(), required=False, label="Default pool"
     )
-    steering_policy = forms.MultipleChoiceField(choices=CloudflareLBSteeringChoices, required=False)
-    enabled = forms.NullBooleanField(required=False)
-    tag = TagFilterField(CloudflareLoadBalancer)
+    steering_policy: forms.MultipleChoiceField = forms.MultipleChoiceField(
+        choices=CloudflareLBSteeringChoices, required=False
+    )
+    enabled: forms.NullBooleanField = forms.NullBooleanField(required=False)
+    tag: TagFilterField = TagFilterField(CloudflareLoadBalancer)
 
 
 class CloudflareLBDefaultPoolForm(NetBoxModelForm):
-    load_balancer = DynamicModelChoiceField(queryset=CloudflareLoadBalancer.objects.all())
-    pool = DynamicModelChoiceField(queryset=CloudflareLBPool.objects.all())
+    load_balancer: DynamicModelChoiceField = DynamicModelChoiceField(queryset=CloudflareLoadBalancer.objects.all())
+    pool: DynamicModelChoiceField = DynamicModelChoiceField(queryset=CloudflareLBPool.objects.all())
 
     fieldsets = (FieldSet("load_balancer", "pool", "order", name="Failover priority"),)
 
     class Meta:
         model = CloudflareLBDefaultPool
-        fields = ("load_balancer", "pool", "order", "tags")
+        fields: ClassVar[tuple[str, ...]] = ("load_balancer", "pool", "order", "tags")
 
 
 class CloudflareLBDefaultPoolFilterForm(NetBoxModelFilterSetForm):
     model = CloudflareLBDefaultPool
-    load_balancer_id = DynamicModelMultipleChoiceField(
+    load_balancer_id: DynamicModelMultipleChoiceField = DynamicModelMultipleChoiceField(
         queryset=CloudflareLoadBalancer.objects.all(), required=False, label="Load balancer"
     )
-    pool_id = DynamicModelMultipleChoiceField(queryset=CloudflareLBPool.objects.all(), required=False, label="Pool")
-    tag = TagFilterField(CloudflareLBDefaultPool)
+    pool_id: DynamicModelMultipleChoiceField = DynamicModelMultipleChoiceField(
+        queryset=CloudflareLBPool.objects.all(), required=False, label="Pool"
+    )
+    tag: TagFilterField = TagFilterField(CloudflareLBDefaultPool)

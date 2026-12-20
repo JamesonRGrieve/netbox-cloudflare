@@ -12,7 +12,7 @@ def _item(name: str, label: str) -> PluginMenuItem:
     )
 
 
-menu = PluginMenu(
+menu: PluginMenu = PluginMenu(
     label="Cloudflare",
     groups=(
         (

@@ -1,4 +1,9 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
+
+from __future__ import annotations
+
+from collections.abc import Sequence
+
 import django_tables2 as tables
 from netbox.tables import NetBoxTable, columns
 
@@ -20,12 +25,12 @@ NO_ITEMS = (None, "", list[str]())
 
 
 class CloudflareTunnelTable(NetBoxTable):
-    name = tables.Column(linkify=True)
-    tags = columns.TagColumn(url_name="plugins:netbox_cloudflare:cloudflaretunnel_list")
+    name: tables.Column = tables.Column(linkify=True)
+    tags: columns.TagColumn = columns.TagColumn(url_name="plugins:netbox_cloudflare:cloudflaretunnel_list")
 
     class Meta(NetBoxTable.Meta):
         model = CloudflareTunnel
-        fields = (
+        fields: Sequence[str] = (
             "pk",
             "id",
             "name",
@@ -36,17 +41,17 @@ class CloudflareTunnelTable(NetBoxTable):
             "created",
             "last_updated",
         )
-        default_columns = ("name", "account", "tunnel_id", "comment")
+        default_columns: Sequence[str] = ("name", "account", "tunnel_id", "comment")
 
 
 class CloudflareIngressTable(NetBoxTable):
-    tunnel = tables.Column(linkify=True)
-    hostname = tables.Column(linkify=True)
-    tags = columns.TagColumn(url_name="plugins:netbox_cloudflare:cloudflareingress_list")
+    tunnel: tables.Column = tables.Column(linkify=True)
+    hostname: tables.Column = tables.Column(linkify=True)
+    tags: columns.TagColumn = columns.TagColumn(url_name="plugins:netbox_cloudflare:cloudflareingress_list")
 
     class Meta(NetBoxTable.Meta):
         model = CloudflareIngress
-        fields = (
+        fields: Sequence[str] = (
             "pk",
             "id",
             "tunnel",
@@ -59,18 +64,18 @@ class CloudflareIngressTable(NetBoxTable):
             "created",
             "last_updated",
         )
-        default_columns = ("tunnel", "hostname", "path", "service", "order")
+        default_columns: Sequence[str] = ("tunnel", "hostname", "path", "service", "order")
 
 
 class CloudflareRecordTable(NetBoxTable):
-    zone = tables.Column(linkify=True)
-    name = tables.Column(linkify=True)
-    type = columns.ChoiceFieldColumn()
-    tunnel = tables.Column(linkify=True)
-    proxied = columns.BooleanColumn()
-    ddns_enabled = columns.BooleanColumn()
-    unmanaged = columns.BooleanColumn()
-    tags = columns.TagColumn(url_name="plugins:netbox_cloudflare:cloudflarerecord_list")
+    zone: tables.Column = tables.Column(linkify=True)
+    name: tables.Column = tables.Column(linkify=True)
+    type: columns.ChoiceFieldColumn = columns.ChoiceFieldColumn()
+    tunnel: tables.Column = tables.Column(linkify=True)
+    proxied: columns.BooleanColumn = columns.BooleanColumn()
+    ddns_enabled: columns.BooleanColumn = columns.BooleanColumn()
+    unmanaged: columns.BooleanColumn = columns.BooleanColumn()
+    tags: columns.TagColumn = columns.TagColumn(url_name="plugins:netbox_cloudflare:cloudflarerecord_list")
 
     class Meta(NetBoxTable.Meta):
         model = CloudflareRecord
@@ -92,7 +97,7 @@ class CloudflareRecordTable(NetBoxTable):
             "created",
             "last_updated",
         )
-        default_columns = (
+        default_columns: Sequence[str] = (
             "zone",
             "name",
             "type",
@@ -105,11 +110,11 @@ class CloudflareRecordTable(NetBoxTable):
 
 
 class CloudflareWAFRuleTable(NetBoxTable):
-    zone_count = tables.Column(accessor="zones__count", verbose_name="Zones", orderable=False)
-    phase = columns.ChoiceFieldColumn()
-    action = columns.ChoiceFieldColumn()
-    enabled = columns.BooleanColumn()
-    tags = columns.TagColumn(url_name="plugins:netbox_cloudflare:cloudflarewafrule_list")
+    zone_count: tables.Column = tables.Column(accessor="zones__count", verbose_name="Zones", orderable=False)
+    phase: columns.ChoiceFieldColumn = columns.ChoiceFieldColumn()
+    action: columns.ChoiceFieldColumn = columns.ChoiceFieldColumn()
+    enabled: columns.BooleanColumn = columns.BooleanColumn()
+    tags: columns.TagColumn = columns.TagColumn(url_name="plugins:netbox_cloudflare:cloudflarewafrule_list")
 
     class Meta(NetBoxTable.Meta):
         model = CloudflareWAFRule
@@ -129,20 +134,20 @@ class CloudflareWAFRuleTable(NetBoxTable):
             "created",
             "last_updated",
         )
-        default_columns = ("zone", "phase", "description", "action", "order", "enabled")
+        default_columns: Sequence[str] = ("zone", "phase", "description", "action", "order", "enabled")
 
 
 class CloudflareZoneSettingsTable(NetBoxTable):
-    zone = tables.Column(linkify=True)
-    bot_fight_mode = columns.BooleanColumn()
-    ssl_mode = columns.ChoiceFieldColumn()
-    dnssec = columns.BooleanColumn()
-    min_tls_version = columns.ChoiceFieldColumn()
-    tls_1_3 = columns.ChoiceFieldColumn()
-    always_use_https = columns.BooleanColumn()
-    email_obfuscation = columns.BooleanColumn()
-    tags = columns.TagColumn(url_name="plugins:netbox_cloudflare:cloudflarezonesettings_list")
-    cipher_suites = columns.ArrayColumn(empty_values=NO_ITEMS)
+    zone: tables.Column = tables.Column(linkify=True)
+    bot_fight_mode: columns.BooleanColumn = columns.BooleanColumn()
+    ssl_mode: columns.ChoiceFieldColumn = columns.ChoiceFieldColumn()
+    dnssec: columns.BooleanColumn = columns.BooleanColumn()
+    min_tls_version: columns.ChoiceFieldColumn = columns.ChoiceFieldColumn()
+    tls_1_3: columns.ChoiceFieldColumn = columns.ChoiceFieldColumn()
+    always_use_https: columns.BooleanColumn = columns.BooleanColumn()
+    email_obfuscation: columns.BooleanColumn = columns.BooleanColumn()
+    tags: columns.TagColumn = columns.TagColumn(url_name="plugins:netbox_cloudflare:cloudflarezonesettings_list")
+    cipher_suites: columns.ArrayColumn = columns.ArrayColumn(empty_values=NO_ITEMS)
 
     class Meta(NetBoxTable.Meta):
         model = CloudflareZoneSettings
@@ -166,13 +171,13 @@ class CloudflareZoneSettingsTable(NetBoxTable):
             "created",
             "last_updated",
         )
-        default_columns = ("pk", "zone", "bot_fight_mode", "ssl_mode", "dnssec")
+        default_columns: Sequence[str] = ("pk", "zone", "bot_fight_mode", "ssl_mode", "dnssec")
 
 
 class CloudflareMonitorTable(NetBoxTable):
-    name = tables.Column(linkify=True)
-    type = columns.ChoiceFieldColumn()
-    tags = columns.TagColumn(url_name="plugins:netbox_cloudflare:cloudflaremonitor_list")
+    name: tables.Column = tables.Column(linkify=True)
+    type: columns.ChoiceFieldColumn = columns.ChoiceFieldColumn()
+    tags: columns.TagColumn = columns.TagColumn(url_name="plugins:netbox_cloudflare:cloudflaremonitor_list")
 
     class Meta(NetBoxTable.Meta):
         model = CloudflareMonitor
@@ -200,18 +205,18 @@ class CloudflareMonitorTable(NetBoxTable):
             "created",
             "last_updated",
         )
-        default_columns = ("name", "type", "path", "expected_codes", "interval", "retries")
+        default_columns: Sequence[str] = ("name", "type", "path", "expected_codes", "interval", "retries")
 
 
 class CloudflareLBPoolTable(NetBoxTable):
-    name = tables.Column(linkify=True)
-    monitor = tables.Column(linkify=True)
-    enabled = columns.BooleanColumn()
-    tags = columns.TagColumn(url_name="plugins:netbox_cloudflare:cloudflarelbpool_list")
+    name: tables.Column = tables.Column(linkify=True)
+    monitor: tables.Column = tables.Column(linkify=True)
+    enabled: columns.BooleanColumn = columns.BooleanColumn()
+    tags: columns.TagColumn = columns.TagColumn(url_name="plugins:netbox_cloudflare:cloudflarelbpool_list")
 
     class Meta(NetBoxTable.Meta):
         model = CloudflareLBPool
-        fields = (
+        fields: Sequence[str] = (
             "pk",
             "id",
             "name",
@@ -225,18 +230,18 @@ class CloudflareLBPoolTable(NetBoxTable):
             "created",
             "last_updated",
         )
-        default_columns = ("name", "monitor", "enabled", "minimum_origins", "description")
+        default_columns: Sequence[str] = ("name", "monitor", "enabled", "minimum_origins", "description")
 
 
 class CloudflareLBOriginTable(NetBoxTable):
-    pool = tables.Column(linkify=True)
-    name = tables.Column(linkify=True)
-    enabled = columns.BooleanColumn()
-    tags = columns.TagColumn(url_name="plugins:netbox_cloudflare:cloudflarelborigin_list")
+    pool: tables.Column = tables.Column(linkify=True)
+    name: tables.Column = tables.Column(linkify=True)
+    enabled: columns.BooleanColumn = columns.BooleanColumn()
+    tags: columns.TagColumn = columns.TagColumn(url_name="plugins:netbox_cloudflare:cloudflarelborigin_list")
 
     class Meta(NetBoxTable.Meta):
         model = CloudflareLBOrigin
-        fields = (
+        fields: Sequence[str] = (
             "pk",
             "id",
             "pool",
@@ -248,21 +253,21 @@ class CloudflareLBOriginTable(NetBoxTable):
             "created",
             "last_updated",
         )
-        default_columns = ("pool", "name", "address", "enabled", "weight")
+        default_columns: Sequence[str] = ("pool", "name", "address", "enabled", "weight")
 
 
 class CloudflareLoadBalancerTable(NetBoxTable):
-    name = tables.Column(linkify=True)
-    zone = tables.Column(linkify=True)
-    fallback_pool = tables.Column(linkify=True)
-    steering_policy = columns.ChoiceFieldColumn()
-    proxied = columns.BooleanColumn()
-    enabled = columns.BooleanColumn()
-    tags = columns.TagColumn(url_name="plugins:netbox_cloudflare:cloudflareloadbalancer_list")
+    name: tables.Column = tables.Column(linkify=True)
+    zone: tables.Column = tables.Column(linkify=True)
+    fallback_pool: tables.Column = tables.Column(linkify=True)
+    steering_policy: columns.ChoiceFieldColumn = columns.ChoiceFieldColumn()
+    proxied: columns.BooleanColumn = columns.BooleanColumn()
+    enabled: columns.BooleanColumn = columns.BooleanColumn()
+    tags: columns.TagColumn = columns.TagColumn(url_name="plugins:netbox_cloudflare:cloudflareloadbalancer_list")
 
     class Meta(NetBoxTable.Meta):
         model = CloudflareLoadBalancer
-        fields = (
+        fields: Sequence[str] = (
             "pk",
             "id",
             "zone",
@@ -278,15 +283,31 @@ class CloudflareLoadBalancerTable(NetBoxTable):
             "created",
             "last_updated",
         )
-        default_columns = ("name", "zone", "steering_policy", "fallback_pool", "proxied", "enabled")
+        default_columns: Sequence[str] = (
+            "name",
+            "zone",
+            "steering_policy",
+            "fallback_pool",
+            "proxied",
+            "enabled",
+        )
 
 
 class CloudflareLBDefaultPoolTable(NetBoxTable):
-    load_balancer = tables.Column(linkify=True)
-    pool = tables.Column(linkify=True)
-    tags = columns.TagColumn(url_name="plugins:netbox_cloudflare:cloudflarelbdefaultpool_list")
+    load_balancer: tables.Column = tables.Column(linkify=True)
+    pool: tables.Column = tables.Column(linkify=True)
+    tags: columns.TagColumn = columns.TagColumn(url_name="plugins:netbox_cloudflare:cloudflarelbdefaultpool_list")
 
     class Meta(NetBoxTable.Meta):
         model = CloudflareLBDefaultPool
-        fields = ("pk", "id", "load_balancer", "pool", "order", "tags", "created", "last_updated")
-        default_columns = ("load_balancer", "order", "pool")
+        fields: Sequence[str] = (
+            "pk",
+            "id",
+            "load_balancer",
+            "pool",
+            "order",
+            "tags",
+            "created",
+            "last_updated",
+        )
+        default_columns: Sequence[str] = ("load_balancer", "order", "pool")

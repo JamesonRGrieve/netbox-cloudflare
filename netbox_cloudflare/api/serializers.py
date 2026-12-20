@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 from __future__ import annotations
 
-from typing import Any
+from typing import Any, ClassVar
 
 from netbox.api.serializers import NetBoxModelSerializer
 from netbox_dns.api.serializers import ZoneSerializer
@@ -28,7 +28,7 @@ class CloudflareTunnelSerializer(NetBoxModelSerializer):
 
     class Meta:
         model = CloudflareTunnel
-        fields = (
+        fields: ClassVar[tuple[str, ...]] = (
             "id",
             "url",
             "display",
@@ -41,16 +41,16 @@ class CloudflareTunnelSerializer(NetBoxModelSerializer):
             "created",
             "last_updated",
         )
-        brief_fields = ("id", "url", "display", "name", "account", "tunnel_id")
+        brief_fields: ClassVar[tuple[str, ...]] = ("id", "url", "display", "name", "account", "tunnel_id")
 
 
 class CloudflareIngressSerializer(NetBoxModelSerializer):
     url = serializers.HyperlinkedIdentityField(view_name="plugins-api:netbox_cloudflare-api:cloudflareingress-detail")
-    tunnel = CloudflareTunnelSerializer(nested=True)
+    tunnel: CloudflareTunnelSerializer = CloudflareTunnelSerializer(nested=True)
 
     class Meta:
         model = CloudflareIngress
-        fields = (
+        fields: ClassVar[tuple[str, ...]] = (
             "id",
             "url",
             "display",
@@ -65,17 +65,17 @@ class CloudflareIngressSerializer(NetBoxModelSerializer):
             "created",
             "last_updated",
         )
-        brief_fields = ("id", "url", "display", "tunnel", "hostname", "service", "order")
+        brief_fields: ClassVar[tuple[str, ...]] = ("id", "url", "display", "tunnel", "hostname", "service", "order")
 
 
 class CloudflareRecordSerializer(NetBoxModelSerializer):
     url = serializers.HyperlinkedIdentityField(view_name="plugins-api:netbox_cloudflare-api:cloudflarerecord-detail")
-    zone = ZoneSerializer(nested=True)
-    tunnel = CloudflareTunnelSerializer(nested=True, required=False, allow_null=True)
+    zone: ZoneSerializer = ZoneSerializer(nested=True)
+    tunnel: CloudflareTunnelSerializer = CloudflareTunnelSerializer(nested=True, required=False, allow_null=True)
 
     class Meta:
         model = CloudflareRecord
-        fields = (
+        fields: ClassVar[tuple[str, ...]] = (
             "id",
             "url",
             "display",
@@ -95,7 +95,7 @@ class CloudflareRecordSerializer(NetBoxModelSerializer):
             "created",
             "last_updated",
         )
-        brief_fields = ("id", "url", "display", "zone", "name", "type")
+        brief_fields: ClassVar[tuple[str, ...]] = ("id", "url", "display", "zone", "name", "type")
 
 
 def _zone_enabled_map(assignments: list[dict[str, Any]]) -> dict[Any, Any]:
@@ -107,18 +107,18 @@ class CloudflareWAFRuleZoneSerializer(serializers.ModelSerializer):
     """One zone assignment nested in a WAF rule. A plain ModelSerializer: the rule FK is set by
     the parent on save, so NetBox's full_clean-on-validate would reject every assignment."""
 
-    zone = ZoneSerializer(nested=True)
+    zone: ZoneSerializer = ZoneSerializer(nested=True)
 
     class Meta:
         model = CloudflareWAFRuleZone
-        fields = ("id", "zone", "enabled")
+        fields: ClassVar[tuple[str, ...]] = ("id", "zone", "enabled")
 
 
 class CloudflareWAFRuleSerializer(NetBoxModelSerializer):
     url = serializers.HyperlinkedIdentityField(view_name="plugins-api:netbox_cloudflare-api:cloudflarewafrule-detail")
-    zones = ZoneSerializer(nested=True, many=True, read_only=True)
-    zone_assignments = CloudflareWAFRuleZoneSerializer(many=True, required=False)
-    ip_alias = AliasSerializer(nested=True, required=False, allow_null=True)
+    zones: ZoneSerializer = ZoneSerializer(nested=True, many=True, read_only=True)
+    zone_assignments: CloudflareWAFRuleZoneSerializer = CloudflareWAFRuleZoneSerializer(many=True, required=False)
+    ip_alias: AliasSerializer = AliasSerializer(nested=True, required=False, allow_null=True)
 
     def create(self, validated_data: dict[str, Any]) -> CloudflareWAFRule:
         assignments = validated_data.pop("zone_assignments", None)
@@ -136,7 +136,7 @@ class CloudflareWAFRuleSerializer(NetBoxModelSerializer):
 
     class Meta:
         model = CloudflareWAFRule
-        fields = (
+        fields: ClassVar[tuple[str, ...]] = (
             "id",
             "url",
             "display",
@@ -156,18 +156,18 @@ class CloudflareWAFRuleSerializer(NetBoxModelSerializer):
             "created",
             "last_updated",
         )
-        brief_fields = ("id", "url", "display", "description", "phase", "action", "order")
+        brief_fields: ClassVar[tuple[str, ...]] = ("id", "url", "display", "description", "phase", "action", "order")
 
 
 class CloudflareZoneSettingsSerializer(NetBoxModelSerializer):
     url = serializers.HyperlinkedIdentityField(
         view_name="plugins-api:netbox_cloudflare-api:cloudflarezonesettings-detail"
     )
-    zone = ZoneSerializer(nested=True)
+    zone: ZoneSerializer = ZoneSerializer(nested=True)
 
     class Meta:
         model = CloudflareZoneSettings
-        fields = (
+        fields: ClassVar[tuple[str, ...]] = (
             "id",
             "url",
             "display",
@@ -189,7 +189,7 @@ class CloudflareZoneSettingsSerializer(NetBoxModelSerializer):
             "created",
             "last_updated",
         )
-        brief_fields = ("bot_fight_mode", "display", "id", "ssl_mode", "url", "zone")
+        brief_fields: ClassVar[tuple[str, ...]] = ("bot_fight_mode", "display", "id", "ssl_mode", "url", "zone")
 
 
 class CloudflareMonitorSerializer(NetBoxModelSerializer):
@@ -197,7 +197,7 @@ class CloudflareMonitorSerializer(NetBoxModelSerializer):
 
     class Meta:
         model = CloudflareMonitor
-        fields = (
+        fields: ClassVar[tuple[str, ...]] = (
             "id",
             "url",
             "display",
@@ -224,16 +224,16 @@ class CloudflareMonitorSerializer(NetBoxModelSerializer):
             "created",
             "last_updated",
         )
-        brief_fields = ("id", "url", "display", "name", "type")
+        brief_fields: ClassVar[tuple[str, ...]] = ("id", "url", "display", "name", "type")
 
 
 class CloudflareLBPoolSerializer(NetBoxModelSerializer):
     url = serializers.HyperlinkedIdentityField(view_name="plugins-api:netbox_cloudflare-api:cloudflarelbpool-detail")
-    monitor = CloudflareMonitorSerializer(nested=True, required=False, allow_null=True)
+    monitor: CloudflareMonitorSerializer = CloudflareMonitorSerializer(nested=True, required=False, allow_null=True)
 
     class Meta:
         model = CloudflareLBPool
-        fields = (
+        fields: ClassVar[tuple[str, ...]] = (
             "id",
             "url",
             "display",
@@ -249,16 +249,16 @@ class CloudflareLBPoolSerializer(NetBoxModelSerializer):
             "created",
             "last_updated",
         )
-        brief_fields = ("id", "url", "display", "name", "enabled")
+        brief_fields: ClassVar[tuple[str, ...]] = ("id", "url", "display", "name", "enabled")
 
 
 class CloudflareLBOriginSerializer(NetBoxModelSerializer):
     url = serializers.HyperlinkedIdentityField(view_name="plugins-api:netbox_cloudflare-api:cloudflarelborigin-detail")
-    pool = CloudflareLBPoolSerializer(nested=True)
+    pool: CloudflareLBPoolSerializer = CloudflareLBPoolSerializer(nested=True)
 
     class Meta:
         model = CloudflareLBOrigin
-        fields = (
+        fields: ClassVar[tuple[str, ...]] = (
             "id",
             "url",
             "display",
@@ -273,19 +273,19 @@ class CloudflareLBOriginSerializer(NetBoxModelSerializer):
             "created",
             "last_updated",
         )
-        brief_fields = ("id", "url", "display", "pool", "name", "address")
+        brief_fields: ClassVar[tuple[str, ...]] = ("id", "url", "display", "pool", "name", "address")
 
 
 class CloudflareLoadBalancerSerializer(NetBoxModelSerializer):
     url = serializers.HyperlinkedIdentityField(
         view_name="plugins-api:netbox_cloudflare-api:cloudflareloadbalancer-detail"
     )
-    zone = ZoneSerializer(nested=True)
-    fallback_pool = CloudflareLBPoolSerializer(nested=True, required=False, allow_null=True)
+    zone: ZoneSerializer = ZoneSerializer(nested=True)
+    fallback_pool: CloudflareLBPoolSerializer = CloudflareLBPoolSerializer(nested=True, required=False, allow_null=True)
 
     class Meta:
         model = CloudflareLoadBalancer
-        fields = (
+        fields: ClassVar[tuple[str, ...]] = (
             "id",
             "url",
             "display",
@@ -303,19 +303,19 @@ class CloudflareLoadBalancerSerializer(NetBoxModelSerializer):
             "created",
             "last_updated",
         )
-        brief_fields = ("id", "url", "display", "zone", "name", "enabled")
+        brief_fields: ClassVar[tuple[str, ...]] = ("id", "url", "display", "zone", "name", "enabled")
 
 
 class CloudflareLBDefaultPoolSerializer(NetBoxModelSerializer):
     url = serializers.HyperlinkedIdentityField(
         view_name="plugins-api:netbox_cloudflare-api:cloudflarelbdefaultpool-detail"
     )
-    load_balancer = CloudflareLoadBalancerSerializer(nested=True)
-    pool = CloudflareLBPoolSerializer(nested=True)
+    load_balancer: CloudflareLoadBalancerSerializer = CloudflareLoadBalancerSerializer(nested=True)
+    pool: CloudflareLBPoolSerializer = CloudflareLBPoolSerializer(nested=True)
 
     class Meta:
         model = CloudflareLBDefaultPool
-        fields = (
+        fields: ClassVar[tuple[str, ...]] = (
             "id",
             "url",
             "display",
@@ -327,4 +327,4 @@ class CloudflareLBDefaultPoolSerializer(NetBoxModelSerializer):
             "created",
             "last_updated",
         )
-        brief_fields = ("id", "url", "display", "load_balancer", "pool", "order")
+        brief_fields: ClassVar[tuple[str, ...]] = ("id", "url", "display", "load_balancer", "pool", "order")
