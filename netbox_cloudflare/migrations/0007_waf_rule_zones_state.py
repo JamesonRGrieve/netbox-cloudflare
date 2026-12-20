@@ -7,20 +7,27 @@ taggit's TaggableManager, so the stray join table is dropped and `tags` re-added
 TaggableManager (rows live in extras.TaggedItem, no schema). `zones` rides the existing
 through-table, so adding it is state-only."""
 
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
 import taggit.managers
 import utilities.json
 from django.db import migrations, models
 
+if TYPE_CHECKING:
+    from django.db.migrations.operations.base import Operation
+
 
 class Migration(migrations.Migration):
 
-    dependencies = [
+    dependencies: list[tuple[str, str]] = [
         ("extras", "0138_customfieldchoiceset_choice_colors"),
         ("netbox_cloudflare", "0006_record_unmanaged"),
         ("netbox_dns", "0031_record_netbox_dns_record_name_and_more"),
     ]
 
-    operations = [
+    operations: list[Operation] = [
         migrations.AddField(
             model_name="cloudflarewafrule",
             name="zones",

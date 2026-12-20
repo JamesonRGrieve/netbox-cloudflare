@@ -12,20 +12,27 @@
 #     every later alteration exists before these CreateModels run.
 # `0001_initial` resolves through Django's `replaces` aliasing to the squashed extras migrations
 # that ship with NetBox 4.6.
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
 import django.db.models.deletion
 import taggit.managers
 import utilities.json
 from django.db import migrations, models
 
+if TYPE_CHECKING:
+    from django.db.migrations.operations.base import Operation
+
 
 class Migration(migrations.Migration):
-    initial = True
-    dependencies = [
+    initial: bool = True
+    dependencies: list[tuple[str, str]] = [
         ("extras", "0001_initial"),
         ("netbox_dns", "0030_dnsseckeytemplate_comments_dnsseckeytemplate_owner_and_more"),
         ("netbox_pf", "0003_gateways"),
     ]
-    operations = [
+    operations: list[Operation] = [
         migrations.CreateModel(
             name="CloudflareTunnel",
             fields=[

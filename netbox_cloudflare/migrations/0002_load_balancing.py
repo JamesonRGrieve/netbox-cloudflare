@@ -5,19 +5,26 @@
 # Add Cloudflare Load Balancing: Monitor -> LBPool -> LBOrigin, plus a zone-scoped LoadBalancer
 # whose ordered default-pool list (LBDefaultPool) is the failover priority under steering=off.
 # Additive; existing models unchanged.
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
 import django.db.models.deletion
 import taggit.managers
 import utilities.json
 from django.db import migrations, models
 
+if TYPE_CHECKING:
+    from django.db.migrations.operations.base import Operation
+
 
 class Migration(migrations.Migration):
-    dependencies = [
+    dependencies: list[tuple[str, str]] = [
         ("netbox_cloudflare", "0001_initial"),
         ("netbox_dns", "0030_dnsseckeytemplate_comments_dnsseckeytemplate_owner_and_more"),
         ("extras", "0001_initial"),
     ]
-    operations = [
+    operations: list[Operation] = [
         migrations.CreateModel(
             name="CloudflareMonitor",
             fields=[

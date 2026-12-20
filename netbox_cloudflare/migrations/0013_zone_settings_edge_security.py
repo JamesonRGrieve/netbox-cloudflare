@@ -4,17 +4,24 @@
 # empty by default, so existing rows leave those zone settings unmanaged; a rollback to 0012 drops
 # the columns and nothing else.
 
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
 import django.contrib.postgres.fields
 from django.db import migrations, models
+
+if TYPE_CHECKING:
+    from django.db.migrations.operations.base import Operation
 
 
 class Migration(migrations.Migration):
 
-    dependencies = [
+    dependencies: list[tuple[str, str]] = [
         ('netbox_cloudflare', '0012_record_content_2048'),
     ]
 
-    operations = [
+    operations: list[Operation] = [
         migrations.AddField(
             model_name='cloudflarezonesettings',
             name='min_tls_version',

@@ -6,11 +6,20 @@ Steps:
   2. Copy existing FK relationships into the through-table (preserving the per-zone enabled state).
   3. Remove the old FK column + its unique constraint.
 """
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
 from django.db import migrations, models
 import django.db.models.deletion
 
+if TYPE_CHECKING:
+    from django.db.backends.base.schema import BaseDatabaseSchemaEditor
+    from django.db.migrations.operations.base import Operation
+    from django.db.migrations.state import StateApps
 
-def forwards_copy_fk_to_m2m(apps, schema_editor):
+
+def forwards_copy_fk_to_m2m(apps: StateApps, schema_editor: BaseDatabaseSchemaEditor) -> None:
     """Copy each WAFRule's zone FK into a CloudflareWAFRuleZone row."""
     WAFRule = apps.get_model("netbox_cloudflare", "CloudflareWAFRule")
     WAFRuleZone = apps.get_model("netbox_cloudflare", "CloudflareWAFRuleZone")
@@ -23,13 +32,13 @@ def forwards_copy_fk_to_m2m(apps, schema_editor):
 
 
 class Migration(migrations.Migration):
-    dependencies = [
+    dependencies: list[tuple[str, str]] = [
         ("netbox_cloudflare", "0002_load_balancing"),
         ("netbox_dns", "0030_dnsseckeytemplate_comments_dnsseckeytemplate_owner_and_more"),
         ("extras", "0001_initial"),
     ]
 
-    operations = [
+    operations: list[Operation] = [
         # 1. Create the through-table
         migrations.CreateModel(
             name="CloudflareWAFRuleZone",
