@@ -6,6 +6,7 @@ The load-balancer `pool_id` filter is the one worth pinning: default pools are r
 the ordered through-model, not a direct FK, so the test asserts a fallback-only pool does NOT
 match it."""
 
+from django.db.models import QuerySet
 from django.test import TestCase
 
 from netbox_cloudflare.choices import (
@@ -42,7 +43,7 @@ from .factories import make_alias, make_monitor, make_pool, make_waf_rule, make_
 
 
 class CloudflareZoneSettingsFilterSetTest(TestCase):
-    queryset = CloudflareZoneSettings.objects.all()
+    queryset: QuerySet[CloudflareZoneSettings] = CloudflareZoneSettings.objects.all()
 
     @classmethod
     def setUpTestData(cls) -> None:
@@ -79,7 +80,7 @@ class CloudflareZoneSettingsFilterSetTest(TestCase):
 
 
 class CloudflareTunnelFilterSetTest(TestCase):
-    queryset = CloudflareTunnel.objects.all()
+    queryset: QuerySet[CloudflareTunnel] = CloudflareTunnel.objects.all()
 
     @classmethod
     def setUpTestData(cls) -> None:
@@ -94,7 +95,9 @@ class CloudflareTunnelFilterSetTest(TestCase):
 
 
 class CloudflareIngressFilterSetTest(TestCase):
-    queryset = CloudflareIngress.objects.all()
+    t2: CloudflareTunnel
+    t1: CloudflareTunnel
+    queryset: QuerySet[CloudflareIngress] = CloudflareIngress.objects.all()
 
     @classmethod
     def setUpTestData(cls) -> None:
@@ -112,7 +115,8 @@ class CloudflareIngressFilterSetTest(TestCase):
 
 
 class CloudflareRecordFilterSetTest(TestCase):
-    queryset = CloudflareRecord.objects.all()
+    tunnel: CloudflareTunnel
+    queryset: QuerySet[CloudflareRecord] = CloudflareRecord.objects.all()
 
     @classmethod
     def setUpTestData(cls) -> None:
@@ -159,7 +163,7 @@ class CloudflareRecordFilterSetTest(TestCase):
 
 
 class CloudflareWAFRuleFilterSetTest(TestCase):
-    queryset = CloudflareWAFRule.objects.all()
+    queryset: QuerySet[CloudflareWAFRule] = CloudflareWAFRule.objects.all()
 
     @classmethod
     def setUpTestData(cls) -> None:
@@ -227,6 +231,14 @@ class CloudflareWAFRuleFilterSetTest(TestCase):
 
 
 class CloudflareLoadBalancingFilterSetTest(TestCase):
+    other_lb: CloudflareLoadBalancer
+    lb: CloudflareLoadBalancer
+    orphan: CloudflareLBPool
+    house: CloudflareLBPool
+    omg: CloudflareLBPool
+    tcp: CloudflareMonitor
+    https: CloudflareMonitor
+
     @classmethod
     def setUpTestData(cls) -> None:
         cls.zone = make_zone("tolleytire.com")

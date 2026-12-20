@@ -27,6 +27,7 @@ from netbox_cloudflare.models import (
     CloudflareIngress,
     CloudflareLBDefaultPool,
     CloudflareLBOrigin,
+    CloudflareLBPool,
     CloudflareLoadBalancer,
     CloudflareMonitor,
     CloudflareRecord,
@@ -130,6 +131,8 @@ class CloudflareTunnelModelTest(TestCase):
 
 
 class CloudflareIngressModelTest(TestCase):
+    tunnel: CloudflareTunnel
+
     @classmethod
     def setUpTestData(cls) -> None:
         cls.tunnel = CloudflareTunnel.objects.create(name="t", account="a", tunnel_id="u")
@@ -158,6 +161,8 @@ class CloudflareIngressModelTest(TestCase):
 
 
 class CloudflareRecordModelTest(TestCase):
+    tunnel: CloudflareTunnel
+
     @classmethod
     def setUpTestData(cls) -> None:
         cls.zone = make_zone("example.com")
@@ -484,6 +489,10 @@ class CloudflareLBPoolModelTest(TestCase):
 
 
 class CloudflareLoadBalancerModelTest(TestCase):
+    house: CloudflareLBPool
+    omg: CloudflareLBPool
+    monitor: CloudflareMonitor
+
     @classmethod
     def setUpTestData(cls) -> None:
         cls.zone = make_zone("tolleytire.com")

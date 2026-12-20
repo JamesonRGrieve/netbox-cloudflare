@@ -83,7 +83,7 @@ class CloudflareRecordTable(NetBoxTable):
 
     class Meta(NetBoxTable.Meta):
         model: type[Model] = CloudflareRecord
-        fields = (
+        fields: Sequence[str] = (
             "pk",
             "id",
             "zone",
@@ -122,7 +122,7 @@ class CloudflareWAFRuleTable(NetBoxTable):
 
     class Meta(NetBoxTable.Meta):
         model: type[Model] = CloudflareWAFRule
-        fields = (
+        fields: Sequence[str] = (
             "pk",
             "id",
             "zone_count",
@@ -155,7 +155,7 @@ class CloudflareZoneSettingsTable(NetBoxTable):
 
     class Meta(NetBoxTable.Meta):
         model: type[Model] = CloudflareZoneSettings
-        fields = (
+        fields: Sequence[str] = (
             "pk",
             "id",
             "zone",
@@ -185,7 +185,7 @@ class CloudflareMonitorTable(NetBoxTable):
 
     class Meta(NetBoxTable.Meta):
         model: type[Model] = CloudflareMonitor
-        fields = (
+        fields: Sequence[str] = (
             "pk",
             "id",
             "name",

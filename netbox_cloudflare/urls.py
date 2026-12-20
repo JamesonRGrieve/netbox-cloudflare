@@ -43,7 +43,7 @@ def _crud(
     ]
 
 
-urlpatterns = [
+urlpatterns: list[URLPattern] = [
     *_crud(
         "tunnels",
         "cloudflaretunnel",

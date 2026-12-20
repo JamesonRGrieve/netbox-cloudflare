@@ -41,7 +41,7 @@ class NetBoxCloudflareConfig(PluginConfig):
     base_url = "cloudflare"
     min_version = "4.6.0"
     max_version = "4.6.99"
-    required_plugins = ("netbox_dns", "netbox_pf")
+    required_plugins: tuple[str, ...] = ("netbox_dns", "netbox_pf")
 
 
 config = NetBoxCloudflareConfig

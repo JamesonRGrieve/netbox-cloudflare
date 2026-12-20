@@ -92,6 +92,7 @@ class CloudflareIngress(NetBoxModel):
         related_name="ingress_rules",
         help_text="The tunnel this ingress rule belongs to.",
     )
+    tunnel_id: int
     hostname: models.CharField[str] = models.CharField(
         max_length=255,
         blank=True,
@@ -139,6 +140,7 @@ class CloudflareRecord(NetBoxModel):
         related_name="cloudflare_records",
         help_text="The DNS zone (netbox_dns) this record lives in.",
     )
+    zone_id: int
     name: models.CharField[str] = models.CharField(max_length=255, help_text="Record name / subdomain, or @ for apex.")
     type: models.CharField[str] = models.CharField(max_length=16, choices=CloudflareRecordTypeChoices)
     content: models.CharField[str] = models.CharField(
@@ -269,6 +271,7 @@ class CloudflareWAFRule(NetBoxModel):
         help_text="Named pf alias (IPs/networks) this rule matches — synced to Cloudflare as an "
         "account IP list referenced by $<alias name> in the rule expression.",
     )
+    ip_alias_id: int | None
 
     zone_assignments: RelatedManager[CloudflareWAFRuleZone]
 
@@ -317,6 +320,7 @@ class CloudflareWAFRuleZone(NetBoxModel):
         on_delete=models.CASCADE,
         related_name="zone_assignments",
     )
+    rule_id: int
     zone: models.ForeignKey[Any] = models.ForeignKey(
         "netbox_dns.Zone",
         on_delete=models.CASCADE,
@@ -363,6 +367,7 @@ class CloudflareZoneSettings(NetBoxModel):
         related_name="cloudflare_settings",
         help_text="The DNS zone (netbox_dns) these settings apply to.",
     )
+    zone_id: int
     bot_fight_mode: models.BooleanField[bool] = models.BooleanField(
         default=True,
         help_text="Cloudflare Bot Fight Mode (zone-wide). Cannot be bypassed by WAF skip rules.",
@@ -564,6 +569,7 @@ class CloudflareLBPool(NetBoxModel):
         help_text="Health monitor probing this pool's origins. Without one, origins are never "
         "health-checked and the pool can never fail over.",
     )
+    monitor_id: int | None
     enabled: models.BooleanField[bool] = models.BooleanField(default=True)
     minimum_origins: models.PositiveIntegerField[int] = models.PositiveIntegerField(
         default=1, help_text="Healthy origins required for the pool itself to be healthy."
@@ -602,6 +608,7 @@ class CloudflareLBOrigin(NetBoxModel):
         related_name="origins",
         help_text="The pool this origin belongs to.",
     )
+    pool_id: int
     name: models.CharField[str] = models.CharField(max_length=100, help_text="Origin name within the pool.")
     address: models.CharField[str] = models.CharField(
         max_length=255, help_text="Public IP or hostname Cloudflare's edge connects to."
@@ -650,6 +657,7 @@ class CloudflareLoadBalancer(NetBoxModel):
         related_name="load_balancers",
         help_text="The DNS zone (netbox_dns) the balanced hostname lives in.",
     )
+    zone_id: int
     name: models.CharField[str] = models.CharField(
         max_length=255, help_text="The balanced FQDN, e.g. tolleytire.com or www.tolleytire.com."
     )
@@ -667,6 +675,7 @@ class CloudflareLoadBalancer(NetBoxModel):
         related_name="fallback_for",
         help_text="Serves only when every default pool is unhealthy.",
     )
+    fallback_pool_id: int | None
     steering_policy: models.CharField[str] = models.CharField(
         max_length=32,
         choices=CloudflareLBSteeringChoices,
@@ -733,9 +742,11 @@ class CloudflareLBDefaultPool(NetBoxModel):
         on_delete=models.CASCADE,
         related_name="pool_assignments",
     )
+    load_balancer_id: int
     pool: models.ForeignKey[CloudflareLBPool] = models.ForeignKey(
         CloudflareLBPool, on_delete=models.PROTECT, related_name="pool_assignments"
     )
+    pool_id: int
     order: models.PositiveIntegerField[int] = models.PositiveIntegerField(
         default=100, help_text="Failover priority; lower is preferred."
     )

@@ -11,6 +11,7 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import Any, ClassVar
 
+from django.db.models import Model
 from utilities.testing import APIViewTestCases
 
 from netbox_cloudflare.models import (
@@ -42,7 +43,7 @@ class CloudflareTunnelAPITest(
     APIViewTestCases.DeleteObjectViewTestCase,
 ):
     create_data: ClassVar[list[dict[str, Any]]]
-    model = CloudflareTunnel
+    model: type[Model] = CloudflareTunnel
     brief_fields: ClassVar[Any] = ["account", "display", "id", "name", "tunnel_id", "url"]
     bulk_update_data: ClassVar[Any] = {"account": "bulk-acct"}
 
@@ -71,7 +72,7 @@ class CloudflareIngressAPITest(
     APIViewTestCases.DeleteObjectViewTestCase,
 ):
     create_data: ClassVar[list[dict[str, Any]]]
-    model = CloudflareIngress
+    model: type[Model] = CloudflareIngress
     brief_fields: ClassVar[Any] = ["display", "hostname", "id", "order", "service", "tunnel", "url"]
     bulk_update_data: ClassVar[Any] = {"path": "/v2"}
 
@@ -101,7 +102,7 @@ class CloudflareRecordAPITest(
     APIViewTestCases.DeleteObjectViewTestCase,
 ):
     create_data: ClassVar[list[dict[str, Any]]]
-    model = CloudflareRecord
+    model: type[Model] = CloudflareRecord
     brief_fields: ClassVar[Any] = ["display", "id", "name", "type", "url", "zone"]
     bulk_update_data: ClassVar[Any] = {"proxied": False}
 
@@ -139,7 +140,7 @@ class CloudflareWAFRuleAPITest(
     APIViewTestCases.DeleteObjectViewTestCase,
 ):
     create_data: ClassVar[list[dict[str, Any]]]
-    model = CloudflareWAFRule
+    model: type[Model] = CloudflareWAFRule
     brief_fields: ClassVar[Any] = ["action", "description", "display", "id", "order", "phase", "url"]
     bulk_update_data: ClassVar[Any] = {"enabled": False}
 
@@ -214,7 +215,7 @@ class CloudflareZoneSettingsAPITest(
     APIViewTestCases.DeleteObjectViewTestCase,
 ):
     create_data: ClassVar[list[dict[str, Any]]]
-    model = CloudflareZoneSettings
+    model: type[Model] = CloudflareZoneSettings
     brief_fields: ClassVar[Any] = ["bot_fight_mode", "display", "id", "ssl_mode", "url", "zone"]
     bulk_update_data: ClassVar[Any] = {"bot_fight_mode": False, "ssl_mode": "full"}
 
@@ -249,7 +250,7 @@ class CloudflareMonitorAPITest(
     APIViewTestCases.DeleteObjectViewTestCase,
 ):
     create_data: ClassVar[list[dict[str, Any]]]
-    model = CloudflareMonitor
+    model: type[Model] = CloudflareMonitor
     brief_fields: ClassVar[Any] = ["display", "id", "name", "type", "url"]
     bulk_update_data: ClassVar[Any] = {"retries": 3}
 
@@ -293,7 +294,7 @@ class CloudflareLBPoolAPITest(
     APIViewTestCases.DeleteObjectViewTestCase,
 ):
     create_data: ClassVar[list[dict[str, Any]]]
-    model = CloudflareLBPool
+    model: type[Model] = CloudflareLBPool
     brief_fields: ClassVar[Any] = ["display", "enabled", "id", "name", "url"]
     bulk_update_data: ClassVar[Any] = {"enabled": False}
 
@@ -318,7 +319,7 @@ class CloudflareLBOriginAPITest(
     APIViewTestCases.DeleteObjectViewTestCase,
 ):
     create_data: ClassVar[list[dict[str, Any]]]
-    model = CloudflareLBOrigin
+    model: type[Model] = CloudflareLBOrigin
     brief_fields: ClassVar[Any] = ["address", "display", "id", "name", "pool", "url"]
     bulk_update_data: ClassVar[Any] = {"enabled": False}
 
@@ -354,7 +355,7 @@ class CloudflareLoadBalancerAPITest(
     APIViewTestCases.DeleteObjectViewTestCase,
 ):
     create_data: ClassVar[list[dict[str, Any]]]
-    model = CloudflareLoadBalancer
+    model: type[Model] = CloudflareLoadBalancer
     brief_fields: ClassVar[Any] = ["display", "enabled", "id", "name", "url", "zone"]
     bulk_update_data: ClassVar[Any] = {"session_affinity": "cookie"}
 
@@ -381,7 +382,7 @@ class CloudflareLBDefaultPoolAPITest(
     APIViewTestCases.DeleteObjectViewTestCase,
 ):
     create_data: ClassVar[list[dict[str, Any]]]
-    model = CloudflareLBDefaultPool
+    model: type[Model] = CloudflareLBDefaultPool
     brief_fields: ClassVar[Any] = ["display", "id", "load_balancer", "order", "pool", "url"]
     bulk_update_data: ClassVar[Any] = {"order": 50}
 
