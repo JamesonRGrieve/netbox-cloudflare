@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from collections.abc import Sequence
+from typing import TYPE_CHECKING
 
 import django_tables2 as tables
 from netbox.tables import NetBoxTable, columns
@@ -20,6 +21,9 @@ from .models import (
     CloudflareZoneSettings,
 )
 
+if TYPE_CHECKING:
+    from django.db.models import Model
+
 # An empty list shows the table's dash, like a missing value.
 NO_ITEMS = (None, "", list[str]())
 
@@ -29,7 +33,7 @@ class CloudflareTunnelTable(NetBoxTable):
     tags: columns.TagColumn = columns.TagColumn(url_name="plugins:netbox_cloudflare:cloudflaretunnel_list")
 
     class Meta(NetBoxTable.Meta):
-        model = CloudflareTunnel
+        model: type[Model] = CloudflareTunnel
         fields: Sequence[str] = (
             "pk",
             "id",
@@ -50,7 +54,7 @@ class CloudflareIngressTable(NetBoxTable):
     tags: columns.TagColumn = columns.TagColumn(url_name="plugins:netbox_cloudflare:cloudflareingress_list")
 
     class Meta(NetBoxTable.Meta):
-        model = CloudflareIngress
+        model: type[Model] = CloudflareIngress
         fields: Sequence[str] = (
             "pk",
             "id",
@@ -78,7 +82,7 @@ class CloudflareRecordTable(NetBoxTable):
     tags: columns.TagColumn = columns.TagColumn(url_name="plugins:netbox_cloudflare:cloudflarerecord_list")
 
     class Meta(NetBoxTable.Meta):
-        model = CloudflareRecord
+        model: type[Model] = CloudflareRecord
         fields = (
             "pk",
             "id",
@@ -117,7 +121,7 @@ class CloudflareWAFRuleTable(NetBoxTable):
     tags: columns.TagColumn = columns.TagColumn(url_name="plugins:netbox_cloudflare:cloudflarewafrule_list")
 
     class Meta(NetBoxTable.Meta):
-        model = CloudflareWAFRule
+        model: type[Model] = CloudflareWAFRule
         fields = (
             "pk",
             "id",
@@ -150,7 +154,7 @@ class CloudflareZoneSettingsTable(NetBoxTable):
     cipher_suites: columns.ArrayColumn = columns.ArrayColumn(empty_values=NO_ITEMS)
 
     class Meta(NetBoxTable.Meta):
-        model = CloudflareZoneSettings
+        model: type[Model] = CloudflareZoneSettings
         fields = (
             "pk",
             "id",
@@ -180,7 +184,7 @@ class CloudflareMonitorTable(NetBoxTable):
     tags: columns.TagColumn = columns.TagColumn(url_name="plugins:netbox_cloudflare:cloudflaremonitor_list")
 
     class Meta(NetBoxTable.Meta):
-        model = CloudflareMonitor
+        model: type[Model] = CloudflareMonitor
         fields = (
             "pk",
             "id",
@@ -215,7 +219,7 @@ class CloudflareLBPoolTable(NetBoxTable):
     tags: columns.TagColumn = columns.TagColumn(url_name="plugins:netbox_cloudflare:cloudflarelbpool_list")
 
     class Meta(NetBoxTable.Meta):
-        model = CloudflareLBPool
+        model: type[Model] = CloudflareLBPool
         fields: Sequence[str] = (
             "pk",
             "id",
@@ -240,7 +244,7 @@ class CloudflareLBOriginTable(NetBoxTable):
     tags: columns.TagColumn = columns.TagColumn(url_name="plugins:netbox_cloudflare:cloudflarelborigin_list")
 
     class Meta(NetBoxTable.Meta):
-        model = CloudflareLBOrigin
+        model: type[Model] = CloudflareLBOrigin
         fields: Sequence[str] = (
             "pk",
             "id",
@@ -266,7 +270,7 @@ class CloudflareLoadBalancerTable(NetBoxTable):
     tags: columns.TagColumn = columns.TagColumn(url_name="plugins:netbox_cloudflare:cloudflareloadbalancer_list")
 
     class Meta(NetBoxTable.Meta):
-        model = CloudflareLoadBalancer
+        model: type[Model] = CloudflareLoadBalancer
         fields: Sequence[str] = (
             "pk",
             "id",
@@ -299,7 +303,7 @@ class CloudflareLBDefaultPoolTable(NetBoxTable):
     tags: columns.TagColumn = columns.TagColumn(url_name="plugins:netbox_cloudflare:cloudflarelbdefaultpool_list")
 
     class Meta(NetBoxTable.Meta):
-        model = CloudflareLBDefaultPool
+        model: type[Model] = CloudflareLBDefaultPool
         fields: Sequence[str] = (
             "pk",
             "id",
