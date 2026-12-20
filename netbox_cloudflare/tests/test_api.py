@@ -6,6 +6,8 @@ ships no GraphQL type yet. Records carry exactly one target driver so Cloudflare
 passes on create; one WAF rule references a netbox_pf.Alias via ip_alias; ingress rules use
 distinct orders so the (tunnel, order) constraint never trips inside the create batch."""
 
+from __future__ import annotations
+
 from decimal import Decimal
 from typing import Any, ClassVar
 
@@ -31,19 +33,15 @@ class _Namespace:
     view_namespace = "plugins-api:netbox_cloudflare"
 
 
-# A tuple of bases, not a TestCase subclass: the test loader would otherwise collect the shared
-# base itself and run every CRUD test against model=None.
-_CRUD = (
+class CloudflareTunnelAPITest(
     _Namespace,
     APIViewTestCases.GetObjectViewTestCase,
     APIViewTestCases.ListObjectsViewTestCase,
     APIViewTestCases.CreateObjectViewTestCase,
     APIViewTestCases.UpdateObjectViewTestCase,
     APIViewTestCases.DeleteObjectViewTestCase,
-)
-
-
-class CloudflareTunnelAPITest(*_CRUD):
+):
+    create_data: ClassVar[list[dict[str, Any]]]
     model = CloudflareTunnel
     brief_fields: ClassVar[Any] = ["account", "display", "id", "name", "tunnel_id", "url"]
     bulk_update_data: ClassVar[Any] = {"account": "bulk-acct"}
@@ -64,7 +62,15 @@ class CloudflareTunnelAPITest(*_CRUD):
         ]
 
 
-class CloudflareIngressAPITest(*_CRUD):
+class CloudflareIngressAPITest(
+    _Namespace,
+    APIViewTestCases.GetObjectViewTestCase,
+    APIViewTestCases.ListObjectsViewTestCase,
+    APIViewTestCases.CreateObjectViewTestCase,
+    APIViewTestCases.UpdateObjectViewTestCase,
+    APIViewTestCases.DeleteObjectViewTestCase,
+):
+    create_data: ClassVar[list[dict[str, Any]]]
     model = CloudflareIngress
     brief_fields: ClassVar[Any] = ["display", "hostname", "id", "order", "service", "tunnel", "url"]
     bulk_update_data: ClassVar[Any] = {"path": "/v2"}
@@ -86,7 +92,15 @@ class CloudflareIngressAPITest(*_CRUD):
         ]
 
 
-class CloudflareRecordAPITest(*_CRUD):
+class CloudflareRecordAPITest(
+    _Namespace,
+    APIViewTestCases.GetObjectViewTestCase,
+    APIViewTestCases.ListObjectsViewTestCase,
+    APIViewTestCases.CreateObjectViewTestCase,
+    APIViewTestCases.UpdateObjectViewTestCase,
+    APIViewTestCases.DeleteObjectViewTestCase,
+):
+    create_data: ClassVar[list[dict[str, Any]]]
     model = CloudflareRecord
     brief_fields: ClassVar[Any] = ["display", "id", "name", "type", "url", "zone"]
     bulk_update_data: ClassVar[Any] = {"proxied": False}
@@ -116,7 +130,15 @@ class CloudflareRecordAPITest(*_CRUD):
         ]
 
 
-class CloudflareWAFRuleAPITest(*_CRUD):
+class CloudflareWAFRuleAPITest(
+    _Namespace,
+    APIViewTestCases.GetObjectViewTestCase,
+    APIViewTestCases.ListObjectsViewTestCase,
+    APIViewTestCases.CreateObjectViewTestCase,
+    APIViewTestCases.UpdateObjectViewTestCase,
+    APIViewTestCases.DeleteObjectViewTestCase,
+):
+    create_data: ClassVar[list[dict[str, Any]]]
     model = CloudflareWAFRule
     brief_fields: ClassVar[Any] = ["action", "description", "display", "id", "order", "phase", "url"]
     bulk_update_data: ClassVar[Any] = {"enabled": False}
@@ -183,7 +205,15 @@ class CloudflareWAFRuleAPITest(*_CRUD):
         )
 
 
-class CloudflareZoneSettingsAPITest(*_CRUD):
+class CloudflareZoneSettingsAPITest(
+    _Namespace,
+    APIViewTestCases.GetObjectViewTestCase,
+    APIViewTestCases.ListObjectsViewTestCase,
+    APIViewTestCases.CreateObjectViewTestCase,
+    APIViewTestCases.UpdateObjectViewTestCase,
+    APIViewTestCases.DeleteObjectViewTestCase,
+):
+    create_data: ClassVar[list[dict[str, Any]]]
     model = CloudflareZoneSettings
     brief_fields: ClassVar[Any] = ["bot_fight_mode", "display", "id", "ssl_mode", "url", "zone"]
     bulk_update_data: ClassVar[Any] = {"bot_fight_mode": False, "ssl_mode": "full"}
@@ -210,7 +240,15 @@ class CloudflareZoneSettingsAPITest(*_CRUD):
         ]
 
 
-class CloudflareMonitorAPITest(*_CRUD):
+class CloudflareMonitorAPITest(
+    _Namespace,
+    APIViewTestCases.GetObjectViewTestCase,
+    APIViewTestCases.ListObjectsViewTestCase,
+    APIViewTestCases.CreateObjectViewTestCase,
+    APIViewTestCases.UpdateObjectViewTestCase,
+    APIViewTestCases.DeleteObjectViewTestCase,
+):
+    create_data: ClassVar[list[dict[str, Any]]]
     model = CloudflareMonitor
     brief_fields: ClassVar[Any] = ["display", "id", "name", "type", "url"]
     bulk_update_data: ClassVar[Any] = {"retries": 3}
@@ -246,7 +284,15 @@ class CloudflareMonitorAPITest(*_CRUD):
         ]
 
 
-class CloudflareLBPoolAPITest(*_CRUD):
+class CloudflareLBPoolAPITest(
+    _Namespace,
+    APIViewTestCases.GetObjectViewTestCase,
+    APIViewTestCases.ListObjectsViewTestCase,
+    APIViewTestCases.CreateObjectViewTestCase,
+    APIViewTestCases.UpdateObjectViewTestCase,
+    APIViewTestCases.DeleteObjectViewTestCase,
+):
+    create_data: ClassVar[list[dict[str, Any]]]
     model = CloudflareLBPool
     brief_fields: ClassVar[Any] = ["display", "enabled", "id", "name", "url"]
     bulk_update_data: ClassVar[Any] = {"enabled": False}
@@ -263,7 +309,15 @@ class CloudflareLBPoolAPITest(*_CRUD):
         ]
 
 
-class CloudflareLBOriginAPITest(*_CRUD):
+class CloudflareLBOriginAPITest(
+    _Namespace,
+    APIViewTestCases.GetObjectViewTestCase,
+    APIViewTestCases.ListObjectsViewTestCase,
+    APIViewTestCases.CreateObjectViewTestCase,
+    APIViewTestCases.UpdateObjectViewTestCase,
+    APIViewTestCases.DeleteObjectViewTestCase,
+):
+    create_data: ClassVar[list[dict[str, Any]]]
     model = CloudflareLBOrigin
     brief_fields: ClassVar[Any] = ["address", "display", "id", "name", "pool", "url"]
     bulk_update_data: ClassVar[Any] = {"enabled": False}
@@ -291,7 +345,15 @@ class CloudflareLBOriginAPITest(*_CRUD):
         ]
 
 
-class CloudflareLoadBalancerAPITest(*_CRUD):
+class CloudflareLoadBalancerAPITest(
+    _Namespace,
+    APIViewTestCases.GetObjectViewTestCase,
+    APIViewTestCases.ListObjectsViewTestCase,
+    APIViewTestCases.CreateObjectViewTestCase,
+    APIViewTestCases.UpdateObjectViewTestCase,
+    APIViewTestCases.DeleteObjectViewTestCase,
+):
+    create_data: ClassVar[list[dict[str, Any]]]
     model = CloudflareLoadBalancer
     brief_fields: ClassVar[Any] = ["display", "enabled", "id", "name", "url", "zone"]
     bulk_update_data: ClassVar[Any] = {"session_affinity": "cookie"}
@@ -310,7 +372,15 @@ class CloudflareLoadBalancerAPITest(*_CRUD):
         ]
 
 
-class CloudflareLBDefaultPoolAPITest(*_CRUD):
+class CloudflareLBDefaultPoolAPITest(
+    _Namespace,
+    APIViewTestCases.GetObjectViewTestCase,
+    APIViewTestCases.ListObjectsViewTestCase,
+    APIViewTestCases.CreateObjectViewTestCase,
+    APIViewTestCases.UpdateObjectViewTestCase,
+    APIViewTestCases.DeleteObjectViewTestCase,
+):
+    create_data: ClassVar[list[dict[str, Any]]]
     model = CloudflareLBDefaultPool
     brief_fields: ClassVar[Any] = ["display", "id", "load_balancer", "order", "pool", "url"]
     bulk_update_data: ClassVar[Any] = {"order": 50}

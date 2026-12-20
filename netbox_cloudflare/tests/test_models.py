@@ -390,7 +390,7 @@ class CloudflareWAFRuleModelTest(TestCase):
             ip_alias=alias,
         )
         self.assertEqual(rule.ip_alias, alias)
-        self.assertIn(rule, alias.cloudflare_waf_rules.all())
+        self.assertIn(rule, CloudflareWAFRule.objects.filter(ip_alias=alias))
 
     def test_ip_alias_protect_on_delete(self) -> None:
         alias = make_alias("protected-alias", "198.51.100.0/24")

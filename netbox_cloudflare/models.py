@@ -690,6 +690,8 @@ class CloudflareLoadBalancer(NetBoxModel):
     )
     description: models.CharField[str] = models.CharField(max_length=200, blank=True)
 
+    pool_assignments: RelatedManager[CloudflareLBDefaultPool]
+
     class Meta:
         ordering: ClassVar[list[str]] = ["zone", "name"]
         verbose_name = "Cloudflare Load Balancer"
