@@ -10,7 +10,9 @@ requires a path + expected codes, a proxied LB refuses an explicit TTL, a DNS-on
 outright (it is never health-checked, so it cannot fail over), and the ordered default-pool list
 is unique per (lb, order) and per (lb, pool) — the order IS the failover priority."""
 
-from typing import Any
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, Any
 
 from django.core.exceptions import ValidationError
 from django.db import transaction
@@ -39,8 +41,13 @@ from netbox_cloudflare.models import (
 
 from .factories import make_alias, make_monitor, make_pool, make_waf_rule, make_zone
 
+if TYPE_CHECKING:
+    from netbox_dns.models import Zone
+
 
 class CloudflareZoneSettingsModelTest(TestCase):
+    zone: Zone
+
     @classmethod
     def setUpTestData(cls) -> None:
         cls.zone = make_zone("settings.example")
@@ -161,6 +168,7 @@ class CloudflareIngressModelTest(TestCase):
 
 
 class CloudflareRecordModelTest(TestCase):
+    zone: Zone
     tunnel: CloudflareTunnel
 
     @classmethod
@@ -302,6 +310,8 @@ class CloudflareRecordModelTest(TestCase):
 
 
 class CloudflareWAFRuleModelTest(TestCase):
+    zone: Zone
+
     @classmethod
     def setUpTestData(cls) -> None:
         cls.zone = make_zone("waf.example")
@@ -489,6 +499,7 @@ class CloudflareLBPoolModelTest(TestCase):
 
 
 class CloudflareLoadBalancerModelTest(TestCase):
+    zone: Zone
     house: CloudflareLBPool
     omg: CloudflareLBPool
     monitor: CloudflareMonitor

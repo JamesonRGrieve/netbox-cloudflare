@@ -6,9 +6,10 @@ from __future__ import annotations
 from importlib import import_module
 from typing import Any
 
+from django.test import SimpleTestCase
+
 _tables: Any = import_module("netbox_cloudflare.tables")
 _columns: Any = import_module("netbox.tables").columns
-_TestCase: Any = import_module("django.test").SimpleTestCase
 
 
 def list_tables() -> list[Any]:
@@ -19,7 +20,7 @@ def list_tables() -> list[Any]:
     return found
 
 
-class ArrayColumnTest(_TestCase):
+class ArrayColumnTest(SimpleTestCase):
     def test_list_fields_use_an_array_column(self) -> None:
         checked = 0
         for table in list_tables():

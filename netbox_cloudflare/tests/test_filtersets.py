@@ -6,6 +6,10 @@ The load-balancer `pool_id` filter is the one worth pinning: default pools are r
 the ordered through-model, not a direct FK, so the test asserts a fallback-only pool does NOT
 match it."""
 
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
 from django.db.models import QuerySet
 from django.test import TestCase
 
@@ -41,8 +45,14 @@ from netbox_cloudflare.models import (
 
 from .factories import make_alias, make_monitor, make_pool, make_waf_rule, make_zone
 
+if TYPE_CHECKING:
+    from netbox_dns.models import Zone
+    from netbox_pf.models import Alias
+
 
 class CloudflareZoneSettingsFilterSetTest(TestCase):
+    off: Zone
+    on: Zone
     queryset: QuerySet[CloudflareZoneSettings] = CloudflareZoneSettings.objects.all()
 
     @classmethod
@@ -115,6 +125,8 @@ class CloudflareIngressFilterSetTest(TestCase):
 
 
 class CloudflareRecordFilterSetTest(TestCase):
+    z2: Zone
+    z1: Zone
     tunnel: CloudflareTunnel
     queryset: QuerySet[CloudflareRecord] = CloudflareRecord.objects.all()
 
@@ -163,6 +175,9 @@ class CloudflareRecordFilterSetTest(TestCase):
 
 
 class CloudflareWAFRuleFilterSetTest(TestCase):
+    alias: Alias
+    z2: Zone
+    z1: Zone
     queryset: QuerySet[CloudflareWAFRule] = CloudflareWAFRule.objects.all()
 
     @classmethod
@@ -231,6 +246,8 @@ class CloudflareWAFRuleFilterSetTest(TestCase):
 
 
 class CloudflareLoadBalancingFilterSetTest(TestCase):
+    other_zone: Zone
+    zone: Zone
     other_lb: CloudflareLoadBalancer
     lb: CloudflareLoadBalancer
     orphan: CloudflareLBPool

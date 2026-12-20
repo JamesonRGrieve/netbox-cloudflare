@@ -9,7 +9,7 @@ distinct orders so the (tunnel, order) constraint never trips inside the create 
 from __future__ import annotations
 
 from decimal import Decimal
-from typing import Any, ClassVar
+from typing import TYPE_CHECKING, Any, ClassVar
 
 from django.db.models import Model
 from utilities.testing import APIViewTestCases
@@ -29,9 +29,13 @@ from netbox_cloudflare.models import (
 
 from .factories import make_alias, make_monitor, make_pool, make_waf_rule, make_zone
 
+if TYPE_CHECKING:
+    from netbox_dns.models import Zone
+    from netbox_pf.models import Alias
+
 
 class _Namespace:
-    view_namespace = "plugins-api:netbox_cloudflare"
+    view_namespace: ClassVar[str] = "plugins-api:netbox_cloudflare"
 
 
 class CloudflareTunnelAPITest(
@@ -139,6 +143,9 @@ class CloudflareWAFRuleAPITest(
     APIViewTestCases.UpdateObjectViewTestCase,
     APIViewTestCases.DeleteObjectViewTestCase,
 ):
+    alias: Alias
+    zone2: Zone
+    zone: Zone
     create_data: ClassVar[list[dict[str, Any]]]
     model: type[Model] = CloudflareWAFRule
     brief_fields: ClassVar[Any] = ["action", "description", "display", "id", "order", "phase", "url"]
