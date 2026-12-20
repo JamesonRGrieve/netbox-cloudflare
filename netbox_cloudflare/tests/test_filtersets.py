@@ -144,6 +144,13 @@ class CloudflareRecordFilterSetTest(TestCase):
     def test_tunnel_id(self):
         self.assertEqual(CloudflareRecordFilterSet({"tunnel_id": [self.tunnel.pk]}, self.queryset).qs.count(), 1)
 
+    def test_search_matches_name_content_and_zone_name(self):
+        self.assertEqual(
+            list(CloudflareRecordFilterSet({"q": "mail"}, self.queryset).qs.values_list("name", flat=True)), ["mail"]
+        )
+        self.assertEqual(CloudflareRecordFilterSet({"q": "203.0.113.1"}, self.queryset).qs.count(), 1)
+        self.assertEqual(CloudflareRecordFilterSet({"q": "z2.example"}, self.queryset).qs.count(), 2)
+
     def test_ddns_enabled(self):
         self.assertEqual(CloudflareRecordFilterSet({"ddns_enabled": True}, self.queryset).qs.count(), 1)
 
@@ -309,3 +316,22 @@ class CloudflareLoadBalancingFilterSetTest(TestCase):
             CloudflareLoadBalancerFilterSet({"q": "parkerplumbing"}, CloudflareLoadBalancer.objects.all()).qs.count(),
             1,
         )
+
+    def test_search_monitor(self) -> None:
+        qs = CloudflareMonitorFilterSet({"q": "mail-tcp"}, CloudflareMonitor.objects.all()).qs
+        self.assertEqual(list(qs.values_list("name", flat=True)), ["mail-tcp-f"])
+
+    def test_search_pool(self) -> None:
+        qs = CloudflareLBPoolFilterSet({"q": "orphan"}, CloudflareLBPool.objects.all()).qs
+        self.assertEqual(list(qs.values_list("name", flat=True)), ["orphan-f"])
+
+    def test_search_origin_by_name_address_and_pool_name(self) -> None:
+        origins = CloudflareLBOrigin.objects.all()
+        self.assertEqual(CloudflareLBOriginFilterSet({"q": "omg-wan"}, origins).qs.count(), 1)
+        self.assertEqual(CloudflareLBOriginFilterSet({"q": "198.18.0.100"}, origins).qs.count(), 1)
+        self.assertEqual(CloudflareLBOriginFilterSet({"q": "house-origin-f"}, origins).qs.count(), 1)
+
+    def test_search_default_pool_by_lb_and_pool_name(self) -> None:
+        default_pools = CloudflareLBDefaultPool.objects.all()
+        self.assertEqual(CloudflareLBDefaultPoolFilterSet({"q": "tolleytire"}, default_pools).qs.count(), 2)
+        self.assertEqual(CloudflareLBDefaultPoolFilterSet({"q": "house-origin-f"}, default_pools).qs.count(), 1)

@@ -356,6 +356,17 @@ class CloudflareWAFRuleModelTest(TestCase):
         rule.set_zone_assignments({})
         self.assertFalse(rule.zone_assignments.exists())
 
+    def test_set_zone_assignments_leaves_unchanged_enabled_alone(self):
+        rule = make_waf_rule([self.zone], expression="same", action=CloudflareWAFActionChoices.LOG, order=9)
+        assignment = rule.zone_assignments.get()
+        rule.set_zone_assignments({self.zone: None})
+        self.assertEqual(list(rule.zone_assignments.values_list("pk", "enabled")), [(assignment.pk, None)])
+
+    def test_zone_assignment_url_is_its_rules(self):
+        rule = make_waf_rule([self.zone], expression="u", action=CloudflareWAFActionChoices.LOG, order=10)
+        assignment = rule.zone_assignments.get()
+        self.assertEqual(assignment.get_absolute_url(), rule.get_absolute_url())
+
     def test_zone_delete_cascades_assignment_not_rule(self):
         zone = make_zone("cascade.example")
         rule = make_waf_rule([zone], expression="z", action=CloudflareWAFActionChoices.BLOCK, order=1)
@@ -400,6 +411,12 @@ class CloudflareMonitorModelTest(TestCase):
         with self.assertRaises(ValidationError):
             m.clean()
 
+    def test_https_monitor_with_path_requires_expected_codes(self):
+        m = CloudflareMonitor(name="m-codes", account="omg", type="https", path="/")
+        with self.assertRaises(ValidationError) as ctx:
+            m.clean()
+        self.assertIn("expected_codes", ctx.exception.message_dict)
+
     def test_tcp_monitor_needs_neither(self):
         m = CloudflareMonitor(name="m-tcp", account="omg", type="tcp")
         m.clean()  # must not raise
@@ -440,6 +457,12 @@ class CloudflareLBPoolModelTest(TestCase):
         with self.assertRaises(ProtectedError), transaction.atomic():
             monitor.delete()
 
+    def test_pool_and_origin_urls(self):
+        pool = make_pool("p-url")
+        origin = CloudflareLBOrigin.objects.create(pool=pool, name="wan", address="203.0.113.7")
+        self.assertIn("/plugins/cloudflare/lb-pools/", pool.get_absolute_url())
+        self.assertIn("/plugins/cloudflare/lb-origins/", origin.get_absolute_url())
+
     def test_origins_cascade_from_pool(self):
         pool = make_pool("p-cascade")
         origin = CloudflareLBOrigin.objects.create(pool=pool, name="omg-wan", address="203.0.113.100")
@@ -478,6 +501,10 @@ class CloudflareLoadBalancerModelTest(TestCase):
         self.assertTrue(lb.proxied)
         self.assertEqual(lb.get_steering_policy_color(), "green")
         self.assertIn("/plugins/cloudflare/load-balancers/", lb.get_absolute_url())
+
+    def test_default_pool_url(self) -> None:
+        default_pool = CloudflareLBDefaultPool.objects.create(load_balancer=self._lb(), pool=self.omg, order=1)
+        self.assertIn("/plugins/cloudflare/lb-default-pools/", default_pool.get_absolute_url())
 
     def test_proxied_lb_rejects_explicit_ttl(self):
         lb = CloudflareLoadBalancer(zone=self.zone, name="x.tolleytire.com", proxied=True, ttl=300)
