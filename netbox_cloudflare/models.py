@@ -349,7 +349,7 @@ class CloudflareWAFRuleZone(NetBoxModel):
         return self.rule.get_absolute_url()
 
     @property
-    def effective_enabled(self):
+    def effective_enabled(self) -> bool:
         return self.rule.enabled if self.enabled is None else self.enabled
 
 
