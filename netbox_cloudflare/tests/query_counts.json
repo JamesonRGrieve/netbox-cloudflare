@@ -1,0 +1,12 @@
+{
+  "cloudflareingress:api_list_objects": 13,
+  "cloudflarelbdefaultpool:api_list_objects": 16,
+  "cloudflarelborigin:api_list_objects": 13,
+  "cloudflarelbpool:api_list_objects": 14,
+  "cloudflareloadbalancer:api_list_objects": 15,
+  "cloudflaremonitor:api_list_objects": 12,
+  "cloudflarerecord:api_list_objects": 14,
+  "cloudflaretunnel:api_list_objects": 12,
+  "cloudflarewafrule:api_list_objects": 17,
+  "cloudflarezonesettings:api_list_objects": 14
+}
