@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
 # netbox-cloudflare
 
-A NetBox 4.6 plugin that is the native source of truth for **Cloudflare intent** — DNS records
+A NetBox 4.6 and 4.7 plugin that is the native source of truth for **Cloudflare intent** — DNS records
 (including DDNS-driven ones), cloudflared tunnels + their ingress rulesets, and WAF security
 rules.
 
