@@ -8,6 +8,7 @@ from django.urls import URLPattern, path
 from netbox.views.generic import ObjectChangeLogView, ObjectJournalView
 
 from . import models, views
+from .bulk import bulk_for_lists
 
 
 def _crud(
@@ -145,3 +146,4 @@ urlpatterns: list[URLPattern] = [
         views.CloudflareLBDefaultPoolBulkDeleteView,
     ),
 ]
+urlpatterns += bulk_for_lists(urlpatterns)
