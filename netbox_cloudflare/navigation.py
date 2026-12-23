@@ -3,6 +3,8 @@ from __future__ import annotations
 
 from netbox.plugins import PluginMenu, PluginMenuButton, PluginMenuItem
 
+from .menuperms import guarded
+
 
 def _item(name: str, label: str) -> PluginMenuItem:
     return PluginMenuItem(
@@ -43,3 +45,4 @@ menu: PluginMenu = PluginMenu(
     ),
     icon_class="mdi mdi-cloud",
 )
+menu = guarded(menu)
