@@ -138,7 +138,7 @@ class CloudflareWAFRuleTable(NetBoxTable):
             "created",
             "last_updated",
         )
-        default_columns: Sequence[str] = ("zone", "phase", "description", "action", "order", "enabled")
+        default_columns: Sequence[str] = ("id", "zone", "phase", "description", "action", "order", "enabled")
 
 
 class CloudflareZoneSettingsTable(NetBoxTable):
@@ -175,7 +175,7 @@ class CloudflareZoneSettingsTable(NetBoxTable):
             "created",
             "last_updated",
         )
-        default_columns: Sequence[str] = ("pk", "zone", "bot_fight_mode", "ssl_mode", "dnssec")
+        default_columns: Sequence[str] = ("id", "pk", "zone", "bot_fight_mode", "ssl_mode", "dnssec")
 
 
 class CloudflareMonitorTable(NetBoxTable):
@@ -314,4 +314,4 @@ class CloudflareLBDefaultPoolTable(NetBoxTable):
             "created",
             "last_updated",
         )
-        default_columns: Sequence[str] = ("load_balancer", "order", "pool")
+        default_columns: Sequence[str] = ("id", "load_balancer", "order", "pool")
